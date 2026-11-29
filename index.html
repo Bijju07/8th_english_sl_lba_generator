@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 Second Language English – LBA Question Paper Generator (DSERT Karnataka)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '"Noto Sans Kannada"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Custom Print & A4 Layout Styles */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Kannada', sans-serif;
+    background-color: #eef2ff;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Slate-Indigo / Teal inline edit hover & focus indicators */
+  [contenteditable="true"]:hover {
+    outline: 1.5px dashed #0f766e;
+    background-color: rgba(240, 253, 250, 0.85);
+    border-radius: 3px;
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid #1e3a8a;
+    background-color: #ffffff;
+    border-radius: 3px;
+  }
+
+  /* A4 Paper Sheet Styling */
+  .a4-sheet {
+    background: #ffffff;
+    max-width: 210mm;
+    margin: 0 auto 24px auto;
+    padding: 16mm 16mm;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12), 0 8px 10px -6px rgba(15, 118, 110, 0.08);
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    position: relative;
+  }
+
+  .question-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Two-column compact MCQ layout */
+  .mcq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+    margin-top: 4px;
+    padding-left: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .a4-sheet {
+      padding: 16px;
+    }
+    .mcq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print Rules */
+  @media print {
+    body {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .no-print, #bankModal, #toastBox {
+      display: none !important;
+    }
+    .a4-sheet {
+      box-shadow: none !important;
+      border: 1.5px solid #1e3a8a !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding: 10mm !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .hide-on-print {
+      display: none !important;
+    }
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      outline: none !important;
+      background-color: transparent !important;
+    }
+    .mcq-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+</style>
+</head>
+<body class="min-h-screen pb-12">
+
+<!-- Top Navigation Header (Slate-Indigo #1e3a8a & Teal #0f766e Theme) -->
+<header class="bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#0f766e] text-white shadow-lg no-print">
+  <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="bg-white/15 border border-white/30 text-indigo-50 text-xs font-semibold px-2.5 py-0.5 rounded-full">DSERT Karnataka &amp; DIET Mangaluru • 2026-27</span>
+        <span class="bg-[#0f766e] border border-teal-300/40 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Class 8 • Second Language English (LBA)</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold mt-1.5 tracking-tight">📘 8th English Second Language – LBA Question Paper Generator</h1>
+      <p class="text-indigo-100 text-xs sm:text-sm mt-0.5">Complete 12-Unit Bank (Units 1–8 + Poems + Supplementary 1–4), Blueprint, Answer Key &amp; A4 Print Layout</p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      <button onclick="openBankModal()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition shadow-sm">
+        <span>🗂️</span>
+        <span>Question Bank / Add Question</span>
+        <span id="customCountBadge" class="bg-amber-400 text-slate-950 text-xs font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+      </button>
+      <button onclick="window.print()" class="bg-[#0f766e] hover:bg-[#115e59] text-white px-4 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 transition shadow-md">
+        <span>🖨️</span>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Control Panel -->
+<main class="max-w-7xl mx-auto px-4 mt-6">
+  <div class="bg-white rounded-xl shadow-md border border-indigo-200 p-5 sm:p-6 mb-6 no-print">
+    <!-- Row 1: School, Teacher, Exam Title, Year & Date -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">🏫 School Name (ಶಾಲೆಯ ಹೆಸರು)</label>
+        <input type="text" id="schoolName" value="ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಬುಗಡಿತಾಂಡಾ (GHPS Bugaditanda)"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#0f766e] focus:border-[#1e3a8a] outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">👨‍🏫 Teacher Name (ಶಿಕ್ಷಕರ ಹೆಸರು)</label>
+        <input type="text" id="teacherName" value="ವಿಜಯಕುಮಾರ ವಿ. ಉಡಬಾಳ"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#0f766e] focus:border-[#1e3a8a] outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">📝 Assessment / Exam Title</label>
+        <input type="text" id="examTitle" value="Learning Outcomes Based Assessment (LBA) – Unit Test"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#0f766e] focus:border-[#1e3a8a] outline-none">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">📆 Academic Year</label>
+          <input type="text" id="academicYear" value="2026-27"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#0f766e] focus:border-[#1e3a8a] outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">📅 Date</label>
+          <input type="date" id="examDate"
+            class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#0f766e] focus:border-[#1e3a8a] outline-none">
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Unit Dropdown, Marks, Seed + Shuffle, Display Toggles -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-5 border-b border-slate-200">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">📖 Quick Unit Selector</label>
+        <select id="unitDropdown" onchange="onDropdownUnitChange(this.value)"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold bg-indigo-50/40 focus:ring-2 focus:ring-[#0f766e] outline-none">
+          <!-- Populated dynamically -->
+        </select>
+        <p class="text-[11px] text-slate-500 mt-1">Or check multiple units below for combined papers</p>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">🎯 Marks &amp; Duration</label>
+        <select id="marksSelect" onchange="updateBlueprintPreview(); generatePaper();"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold bg-indigo-50/40 focus:ring-2 focus:ring-[#0f766e] outline-none">
+          <option value="10">10 Marks (30 min)</option>
+          <option value="20">20 Marks (45 min)</option>
+          <option value="30">30 Marks (60 min)</option>
+          <option value="40">40 Marks (75 min)</option>
+          <option value="50" selected>50 Marks (90 min)</option>
+        </select>
+        <div id="bpSummaryText" class="text-[11px] text-[#0f766e] font-semibold mt-1">
+          MCQ:10(10) + FILL:6(6) + SHORT:4(8) + SOLVE:3(9) + APPLY:3(12) + HOTS:1(5) = 50M
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">🎲 Random Seed</label>
+        <div class="flex gap-2">
+          <input type="number" id="seedInput" value="42" min="1" onchange="generatePaper()"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-[#0f766e] outline-none">
+          <button type="button" onclick="shuffleSeed()" title="Generate a new randomized question set"
+            class="bg-[#0f766e] hover:bg-[#115e59] text-white px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 shrink-0 transition shadow-sm">
+            <span>🔀</span>
+            <span>Shuffle</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 mt-1">
+          <span id="liveMarksIndicator" class="inline-block bg-teal-100 text-[#0f766e] border border-teal-300 text-[11px] font-bold px-2 py-0.5 rounded-full">
+            Generated: 50 / Target: 50 Marks
+          </span>
+        </div>
+      </div>
+
+      <!-- Display Toggles -->
+      <div class="flex flex-col justify-center bg-teal-50/50 p-3 rounded-lg border border-teal-200">
+        <span class="text-xs font-bold text-[#0f766e] uppercase tracking-wider mb-2">👁️ Display Options</span>
+        <div class="space-y-1.5">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none w-full">
+            <input type="checkbox" id="toggleAnswerKey" checked onchange="applyVisibilityToggles()" class="w-4 h-4 text-[#0f766e] rounded border-slate-300 focus:ring-[#0f766e]">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Answer Key (ಉತ್ತರ ಕೀಲಿ)</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none w-full">
+            <input type="checkbox" id="toggleBlueprint" checked onchange="applyVisibilityToggles()" class="w-4 h-4 text-[#1e3a8a] rounded border-slate-300 focus:ring-[#1e3a8a]">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Blueprint (ನೀಲನಕ್ಷೆ)</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none w-full">
+            <input type="checkbox" id="toggleLOBadge" onchange="generatePaper()" class="w-4 h-4 text-[#0f766e] rounded border-slate-300 focus:ring-[#0f766e]">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">LO Badges (ಕಲಿಕಾಫಲ)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Multi-Unit Checkboxes & Quick Presets -->
+    <div class="mt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <label class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+          <span>📚 Multi-Unit Selection (Units, Poems &amp; Supplementary):</span>
+          <span id="selectedUnitsCount" class="bg-indigo-100 text-[#1e3a8a] text-xs font-bold px-2.5 py-0.5 rounded-full">1 Unit Selected</span>
+        </label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="selectUnitPreset('single')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-2.5 py-1 rounded border border-slate-300 transition">Single Unit</button>
+          <button type="button" onclick="selectUnitPreset('main14')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-[#1e3a8a] font-semibold px-2.5 py-1 rounded border border-indigo-200 transition">Main Units 1–4</button>
+          <button type="button" onclick="selectUnitPreset('main58')" class="text-xs bg-teal-50 hover:bg-teal-100 text-[#0f766e] font-semibold px-2.5 py-1 rounded border border-teal-200 transition">Main Units 5–8</button>
+          <button type="button" onclick="selectUnitPreset('supp14')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-900 font-semibold px-2.5 py-1 rounded border border-blue-200 transition">Supplementary 1–4</button>
+          <button type="button" onclick="selectUnitPreset('all')" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-semibold px-2.5 py-1 rounded border border-emerald-200 transition">All 12 Units</button>
+        </div>
+      </div>
+
+      <div id="unitCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-56 overflow-y-auto p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- Row 4: Primary Action Buttons -->
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+      <div class="flex flex-wrap gap-3">
+        <button type="button" onclick="generatePaper()"
+          class="bg-[#1e3a8a] hover:bg-[#1e40af] text-white px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold flex items-center gap-2 shadow-md transition">
+          <span>⚡</span>
+          <span>Generate Paper</span>
+        </button>
+        <button type="button" onclick="generateAllUnitsBatch()"
+          class="bg-[#0f766e] hover:bg-[#115e59] text-white px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold flex items-center gap-2 shadow-md transition">
+          <span>📚</span>
+          <span>Generate All Units</span>
+        </button>
+        <button type="button" onclick="window.print()"
+          class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-lg text-sm sm:text-base font-bold flex items-center gap-2 shadow-md transition">
+          <span>🖨️</span>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+      <div class="text-xs text-slate-800 flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-lg">
+        <span>✏️</span>
+        <span><b>Tip:</b> Click any question, option, answer, mark, or header on the generated A4 sheet to edit inline before printing.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Toast Message Box -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div id="toastContent" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 border border-slate-700">
+      <span id="toastIcon">✅</span>
+      <span id="toastMsg">Notification</span>
+    </div>
+  </div>
+
+  <!-- Generated Paper Output Container -->
+  <div id="paperView"></div>
+</main>
+
+<!-- Question Bank Manager Modal -->
+<div id="bankModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+  <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+    <!-- Modal Header -->
+    <div class="bg-gradient-to-r from-[#1e3a8a] to-[#0f766e] text-white px-6 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold flex items-center gap-2">🗂️ 8th English SL – Question Bank Manager (DSERT &amp; DIET Mangaluru)</h2>
+        <p class="text-xs text-indigo-100">Browse all 12 units/readings, search keywords, add custom questions (saved in localStorage), and export/import JSON</p>
+      </div>
+      <button onclick="closeBankModal()" class="text-white hover:text-slate-200 bg-white/15 hover:bg-white/25 rounded-lg p-2 transition">✕</button>
+    </div>
+
+    <!-- Modal Tabs & JSON Actions -->
+    <div class="flex flex-wrap items-center justify-between border-b border-slate-200 bg-slate-50 px-6 pt-3 gap-2">
+      <div class="flex gap-2">
+        <button id="tabViewBank" onclick="switchBankTab('view')" class="px-4 py-2 text-sm font-bold rounded-t-lg bg-white text-[#1e3a8a] border-t border-x border-slate-200 -mb-px">
+          📖 Browse &amp; Search Bank
+        </button>
+        <button id="tabAddQuestion" onclick="switchBankTab('add')" class="px-4 py-2 text-sm font-semibold rounded-t-lg text-slate-600 hover:text-slate-900">
+          ➕ Add Custom Question
+        </button>
+      </div>
+      <div class="flex gap-2 pb-2">
+        <button type="button" onclick="exportCustomJSON()" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-[#1e3a8a] font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+          ⬇️ Export JSON
+        </button>
+        <label class="text-xs bg-teal-50 hover:bg-teal-100 text-[#0f766e] font-semibold px-3 py-1.5 rounded-lg border border-teal-200 cursor-pointer transition">
+          ⬆️ Import JSON
+          <input type="file" id="importJsonInput" accept=".json" onchange="importCustomJSON(event)" class="hidden">
+        </label>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-6 overflow-y-auto flex-1">
+      <!-- Tab 1: Browse & Filter -->
+      <div id="paneViewBank">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Select Unit / Poem / Supp:</label>
+            <select id="bankUnitSelect" onchange="renderBankList()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold"></select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Question Type:</label>
+            <select id="bankTypeSelect" onchange="renderBankList()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold">
+              <option value="ALL">All Types</option>
+              <option value="MCQ">MCQ (1 Mark)</option>
+              <option value="FILL">FILL (1 Mark)</option>
+              <option value="SHORT">SHORT (2 Marks)</option>
+              <option value="SOLVE">SOLVE (3 Marks)</option>
+              <option value="APPLY">APPLY (4 Marks)</option>
+              <option value="HOTS">HOTS (5 Marks)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Search Keywords:</label>
+            <input type="text" id="bankSearchInput" oninput="renderBankList()" placeholder="Search question or answer..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#0f766e]">
+          </div>
+        </div>
+        <div class="flex items-center justify-between mb-3">
+          <span id="bankStatsPill" class="bg-indigo-100 text-[#1e3a8a] text-xs font-bold px-3 py-1.5 rounded-lg inline-block">Total Questions: 0</span>
+          <span class="text-xs text-slate-500">Every unit supports 10M, 20M, 30M, 40M &amp; 50M papers</span>
+        </div>
+        <div id="bankQuestionsList" class="space-y-3"></div>
+      </div>
+
+      <!-- Tab 2: Add Custom Question -->
+      <div id="paneAddQuestion" class="hidden">
+        <form id="customQuestionForm" onsubmit="saveCustomQuestion(event)" class="space-y-4 max-w-3xl">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Unit / Chapter *</label>
+              <select id="addUnitSelect" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Question Type &amp; Marks *</label>
+              <select id="addTypeSelect" onchange="toggleMcqInputs()" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold">
+                <option value="MCQ">MCQ (Multiple Choice – 1 Mark)</option>
+                <option value="FILL">FILL (Fill in the Blanks – 1 Mark)</option>
+                <option value="SHORT">SHORT (Short Answer – 2 Marks)</option>
+                <option value="SOLVE">SOLVE (Medium Answer – 3 Marks)</option>
+                <option value="APPLY">APPLY (Application – 4 Marks)</option>
+                <option value="HOTS">HOTS (Higher Order Thinking – 5 Marks)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Learning Outcome (LO No.)</label>
+              <input type="number" id="addLoInput" value="3" min="1" max="60" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Question Text *</label>
+            <textarea id="addQText" rows="2" required placeholder="Enter the question..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#0f766e] outline-none"></textarea>
+          </div>
+
+          <div id="mcqOptionsBox" class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-3">
+            <p class="text-xs font-bold text-[#1e3a8a]">MCQ Options (A, B, C, D):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="optA" placeholder="Option A" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white">
+              <input type="text" id="optB" placeholder="Option B" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white">
+              <input type="text" id="optC" placeholder="Option C" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white">
+              <input type="text" id="optD" placeholder="Option D" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Model Answer (Answer Key) *</label>
+            <input type="text" id="addAnsText" required placeholder="Enter the correct answer..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#0f766e] outline-none">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-[#1e3a8a] hover:bg-[#1e40af] text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow transition">
+              💾 Save Question to Bank
+            </button>
+            <button type="button" onclick="clearAllCustomQuestions()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-4 py-2.5 rounded-lg text-xs font-semibold transition">
+              🗑️ Clear All Custom Questions
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   1. COMPLETE QUESTION BANK — 8th English Second Language (LBA)
+   DSERT Karnataka & DIET Mangaluru 2026-27
+   All 12 Units (u1..u8, sr1..sr4) with balanced pools across
+   MCQ (1M), FILL (1M), SHORT (2M), SOLVE (3M), APPLY (4M),
+   and HOTS (5M) for exact 10M, 20M, 30M, 40M & 50M papers.
+   ============================================================ */
+const BASE_UNITS = {
+
+/* ---------- UNIT 1: A DAY IN THE ASHRAM & POEM: BEAUTY ---------- */
+u1: {
+  code: "Unit 1",
+  category: "Main",
+  name: "A Day in the Ashram & Poem: Beauty",
+  los: [1, 2, 3, 5, 12, 16, 18, 20, 29, 36, 37, 41],
+  MCQ: [
+    { q: "Identify the part of speech of the underlined word: 'India is my country.'", options: ["Verb", "Pronoun", "Noun", "Conjunction"], a: "Noun", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'She finished her homework quickly.'", options: ["Verb", "Adjective", "Noun", "Adverb"], a: "Adverb", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'Rahul is an intelligent boy.'", options: ["Noun", "Verb", "Adjective", "Adverb"], a: "Adjective", lo: 36 },
+    { q: "Choose the correct prefix for the word 'social'.", options: ["anti-", "re-", "non-", "in-"], a: "anti- (antisocial)", lo: 36 },
+    { q: "Choose the correct prefix for the word 'possible'.", options: ["re-", "im-", "mis-", "in-"], a: "im- (impossible)", lo: 36 },
+    { q: "Choose the correct prefix for the word 'regular'.", options: ["in-", "mis-", "non-", "ir-"], a: "ir- (irregular)", lo: 36 },
+    { q: "Choose the correct prefix for the word 'agree'.", options: ["in-", "mis-", "dis-", "ir-"], a: "dis- (disagree)", lo: 36 },
+    { q: "Fill in the blanks with the correct articles: 'Yesterday I saw ____ accident in ____ market.'", options: ["the, an", "an, the", "a, an", "an, a"], a: "an, the", lo: 36 },
+    { q: "Fill in the blanks with the correct articles: 'Suresh is ____ M.L.A., who is ____ honest politician.'", options: ["the, a", "an, an", "a, the", "the, an"], a: "an, an", lo: 36 },
+    { q: "Choose the correct opposite for the underlined word: 'Steel chair is heavy, but plastic chair is ____.'", options: ["dark", "light", "strong", "weak"], a: "light", lo: 36 },
+    { q: "The word 'light' rhymes with ____ in the poem 'Beauty'.", options: ["sun", "late", "dark", "night"], a: "night", lo: 31 },
+    { q: "The synonym for the word 'start' is ____.", options: ["begin", "end", "stop", "finish"], a: "begin", lo: 36 }
+  ],
+  FILL: [
+    { q: "Fill in the blank with the correct antonym: 'Arjuna was bold, but Shakuni was ______.'", a: "timid", lo: 36 },
+    { q: "Fill in the blank with the correct antonym: 'Students must go to school in time, but not ______.'", a: "late", lo: 36 },
+    { q: "Fill in the blank with the correct antonym: 'Learn to treat even your enemy as a ______.'", a: "friend", lo: 36 },
+    { q: "Select the descriptive word: 'Making things by hand' is called ______.", a: "handiwork", lo: 36 },
+    { q: "Select the descriptive word: 'A designer or one who makes plans' is a ______.", a: "draftsman", lo: 36 },
+    { q: "Select the descriptive word: 'A group of singers singing hymns' is a ______.", a: "choir", lo: 36 },
+    { q: "Choose the countable noun from [truth, friend, air, stars]: ______.", a: "friend / stars", lo: 36 },
+    { q: "Choose the countable noun from [coffee, rice, table, oil]: ______.", a: "table", lo: 36 },
+    { q: "Fill in the blank with the correct homophone: 'The dog wagged its ______.' (tail / tale)", a: "tail", lo: 36 },
+    { q: "Fill in the blank with the correct homophone: 'He won the ______ in the race.' (prize / price)", a: "prize", lo: 36 }
+  ],
+  SHORT: [
+    { q: "Mention the activities the boys practise in the afternoon classes at Shantiniketan.", a: "In the afternoon, the boys practise handiworks such as carpentry, spinning, weaving, drafting, painting, music, and mechanical work.", lo: 3, marks: 2 },
+    { q: "Name the writer of 'A Day in the Ashram' and the founder of Shantiniketan School.", a: "The writer of the lesson is C.F. Andrews, and the founder of Shantiniketan was Rabindranath Tagore.", lo: 1, marks: 2 },
+    { q: "How do the boys spend their evening and night in Shantiniketan?", a: "After games at 4 o'clock, boys spend the evening and night telling fairy tales, reciting short dramas, and singing Gurudeva's songs before retiring to rest by 9 o'clock.", lo: 3, marks: 2 },
+    { q: "Why is self-discipline important in our life?", a: "Self-discipline helps us develop good habits, manage time wisely, stay focused, and achieve our goals responsibly.", lo: 29, marks: 2 },
+    { q: "List out the beautiful things you see or hear in nature according to the poem 'Beauty'.", a: "Beauty is seen in sunlight, trees, birds, and corn growing, and heard in the night when wind sighs, rain falls, or a singer chants earnestly.", lo: 2, marks: 2 },
+    { q: "Pick out some words/phrases related to inner beauty from the stanza 'Beauty is in yourself'.", a: "Good deeds, happy thoughts, dreams, work, and rest that repeat themselves.", lo: 1, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Write a paragraph about Rabindranath Tagore using the clues: Born 7th May 1861, Bengal; Poet & philosopher; Founder of Vishwabharati University; Gitanjali; Nobel Prize 1913; Died 1941.", a: "Rabindranath Tagore was born on 7th May 1861 in Bengal. He was a renowned poet, short story writer, philosopher, teacher, and cartoonist, and founded Vishwabharati University. His notable works include Gitanjali, Gora, and Rabindra Sangeet, and he won the Nobel Prize for Literature in 1913 before passing away in 1941.", lo: 16, marks: 3 },
+    { q: "Classify the nouns from the passage into Countable and Uncountable: 'The students gathered for the class, used paper and pencils, worked with soil and water, and drank juice.'", a: "Countable: students, class, pencils. Uncountable: paper, soil, water, juice.", lo: 36, marks: 3 },
+    { q: "Read the poem 'The River' and answer: (a) Name two pairs of rhyming words. (b) When does the river flow? (c) How can we protect it?", a: "(a) night–light, clear–year, land–sand, bright–sight. (b) Both day and night. (c) By keeping it clean and bright.", lo: 1, marks: 3 },
+    { q: "Complete and rearrange the lines from 'Beauty': 'Beauty is heard / In the night, / Wind sighing, rain falling, / Or a singer chanting / Anything in earnest.'", a: "Beauty is heard in the night when wind sighs, rain falls, or a singer chants anything in earnest.", lo: 41, marks: 3 }
+  ],
+  APPLY: [
+    { q: "List out the main differences between Shantiniketan School and other conventional schools.", a: "In Shantiniketan, classes are held in the open air under trees rather than closed rooms, groups are small (8–10 boys) instead of crowded 40–50 student classes, and emphasis is on hands-on work, nature, and few textbooks.", lo: 28, marks: 4 },
+    { q: "Read the passage and answer: 'School is over at about 4 o'clock, and then there is a rush to get first into the great open field for football. Our Shantiniketan boys are famous everywhere for their sports and games.' (a) What are they famous for? (b) Where do they rush?", a: "(a) Shantiniketan boys are famous everywhere for their sports and games. (b) They rush to the great open field to play football.", lo: 3, marks: 4 },
+    { q: "Match the safety warnings with their meanings: (i) Do not incinerate (ii) For external use only (iii) Keep refrigerated (iv) Keep out of reach of children.", a: "(i) Do not burn it; (ii) Do not eat or drink it; (iii) Keep it in the fridge, not a cupboard; (iv) Keep it where a child cannot go near it.", lo: 5, marks: 4 },
+    { q: "Develop a short paragraph using the hints: (early morning – park – fresh air – exercise – healthy life).", a: "Going to a park early in the morning refreshes our mind and body. Breathing fresh air and doing regular exercise or yoga keeps us active, strong, and healthy throughout life.", lo: 18, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Describe the values learned at Shantiniketan and explain how they help students become responsible citizens.", a: "Shantiniketan nurtures self-discipline, creativity, respect for nature, teamwork, and manual skill. These values help students solve problems practically, care for the environment, and contribute responsibly to society.", lo: 18, marks: 5 },
+    { q: "'Shantiniketan prepares the students for life.' Justify this statement with reference to holistic learning.", a: "By combining mental inquiry with handiwork, art, music, and outdoor games, Shantiniketan discovers each child's natural aptitude and builds character, confidence, and practical life skills.", lo: 29, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 2: SIR C.V. RAMAN & POEM: THE LITTLE BUSY BEE ---------- */
+u2: {
+  code: "Unit 2",
+  category: "Main",
+  name: "Sir C.V. Raman & Poem: The Little Busy Bee",
+  los: [1, 2, 3, 5, 18, 26, 30, 36, 37, 40, 42, 51, 53, 54],
+  MCQ: [
+    { q: "Identify the part of speech of the underlined word: 'Raman was a kind man.'", options: ["Noun", "Verb", "Adjective", "Adverb"], a: "Adjective", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'He writes neatly.'", options: ["Noun", "Verb", "Adjective", "Adverb"], a: "Adverb", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'C.V. Raman was a scientist.'", options: ["Noun", "Verb", "Adjective", "Adverb"], a: "Noun", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'The students were playing in the playground.'", options: ["Noun", "Pronoun", "Adjective", "Verb"], a: "Verb", lo: 36 },
+    { q: "Choose the correct tense form: 'Kavya ____ melodiously.'", options: ["sing", "sings", "are singing", "have sing"], a: "sings", lo: 36 },
+    { q: "Choose the correct tense form: 'He ____ a new dress.'", options: ["have", "has", "are", "were"], a: "has", lo: 36 },
+    { q: "Choose the correct homophone: 'Do you like to ____ the music?'", options: ["hear", "here", "her", "ear"], a: "hear", lo: 36 },
+    { q: "Choose the correct homophone: 'I will ____ my friend today.'", options: ["meet", "meat", "met", "mate"], a: "meet", lo: 36 },
+    { q: "The synonym for the word 'gather' is ____.", options: ["spread", "collect", "give", "bright"], a: "collect", lo: 37 },
+    { q: "The antonym for the word 'sweet' is ____.", options: ["taste", "bitter", "unsweet", "sweeter"], a: "bitter", lo: 37 },
+    { q: "The sweet liquid that bees collect from flowers is called ____.", options: ["nectar", "cell", "juice", "sugar"], a: "nectar", lo: 3 },
+    { q: "People like the little busy bee because it ____.", options: ["is clever", "gives honey", "works hard", "spreads wax"], a: "works hard", lo: 26 }
+  ],
+  FILL: [
+    { q: "Compound word: 'break + ______' = breakfast.", a: "fast", lo: 18 },
+    { q: "Compound word: 'water + ______' = waterfall.", a: "fall", lo: 18 },
+    { q: "Phrasal verb: 'Give up' means ______ / stop.", a: "leave", lo: 37 },
+    { q: "Phrasal verb: 'Put up with' means ______.", a: "tolerate", lo: 37 },
+    { q: "Phrasal verb: 'Break down' means unable to function ______.", a: "properly", lo: 37 },
+    { q: "Dictionary order of [pot, mat, bat, cat, apple]: ______.", a: "apple, bat, cat, mat, pot", lo: 53 },
+    { q: "Prefix antonym: 'He is regular, but his brother is ______.'", a: "irregular", lo: 36 },
+    { q: "Prefix antonym: 'She is fortunate, but her brother is ______.'", a: "unfortunate", lo: 36 },
+    { q: "Complete the poem line: 'How doth the little busy bee / Improve each shining ______.'", a: "hour", lo: 3 },
+    { q: "Complete the poem line: 'And gather honey all the day / From every opening ______.'", a: "flower", lo: 3 }
+  ],
+  SHORT: [
+    { q: "Who is C.V. Raman, and what is he famous for?", a: "Sir C.V. Raman was a famous Indian physicist best known for discovering the 'Raman Effect' (scattering of light) in 1928.", lo: 1, marks: 2 },
+    { q: "Why couldn't Raman go to the United Kingdom for higher studies after his M.A.?", a: "After completing his M.A., Raman's health broke down again, preventing him from travelling to the United Kingdom for higher studies.", lo: 1, marks: 2 },
+    { q: "How can you say that Raman was a kind man?", a: "When a poor villager brought badly burnt hundred-rupee notes to Raman as Deputy Accountant General, he sympathized and helped exchange them for valid new notes.", lo: 3, marks: 2 },
+    { q: "What are the scientific qualities found in C.V. Raman's childhood?", a: "Keen curiosity, love for reading science books, observational skill, analytical thinking, and building models like a dynamo even as a boy.", lo: 1, marks: 2 },
+    { q: "Why does the poet call the bee busy, and what does the poem teach us about time?", a: "The bee works diligently from morning till evening collecting nectar and building cells; it teaches us to value time and use every hour fruitfully without idleness.", lo: 26, marks: 2 },
+    { q: "Expand the abbreviations: SSLC, PUC, BA, MA, CET.", a: "SSLC: Secondary School Leaving Certificate; PUC: Pre-University Course; BA: Bachelor of Arts; MA: Master of Arts; CET: Common Entrance Test.", lo: 53, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Describe the incident or experiment that led to the discovery of the Raman Effect and its impact.", a: "While observing the blue colour of the sea and studying light scattering in liquids in 1928, Raman discovered the Raman Effect, which explained how light changes wavelength when scattered and earned him the 1930 Nobel Prize.", lo: 3, marks: 3 },
+    { q: "Mention the major awards and honours received by Sir C.V. Raman.", a: "He won the Nobel Prize in Physics (1930), was knighted by King George V (1929), received the Bharat Ratna (1954), and was awarded the International Lenin Prize (1957).", lo: 3, marks: 3 },
+    { q: "Rearrange the jumbled words into meaningful sentences: (a) playing / the / children / are / park / in / the (b) reads / books / he / many (c) A teacher / students / teach.", a: "(a) The children are playing in the park. (b) He reads many books. (c) A teacher teaches students.", lo: 37, marks: 3 },
+    { q: "How can you say that the bee is intelligent and clever, and what happens if we remain idle?", a: "The bee gathers nectar, stores honey for the future, and builds neat wax cells skilfully. Remaining idle invites negative or mischievous thoughts, whereas useful work brings reward.", lo: 2, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Study the bar graph of students' percentages (0–30: 5, 30–50: 10, 50–75: 15, 75–100: 20) and answer: (a) Total students who wrote the test? (b) Students in 75–100 range? (c) Lowest range (0–30)?", a: "(a) 50 students (5+10+15+20). (b) 20 students. (c) 5 students.", lo: 51, marks: 4 },
+    { q: "Read the bank conversation between Ravi and the Karnataka Bank officer: (a) Which bank? (b) Account type for a serviceman? (c) Initial deposit? (d) Minimum balance for cheque book?", a: "(a) Karnataka Bank. (b) Savings Bank Account. (c) Rs. 500. (d) Rs. 1,000.", lo: 53, marks: 4 },
+    { q: "Read the cricket commentary (India vs South Africa, sunny day, India won toss and batted first): (a) Playing teams? (b) Weather? (c) Who won the toss? (d) Who bowled first?", a: "(a) India and South Africa. (b) Sunny day. (c) India. (d) South Africa.", lo: 5, marks: 4 },
+    { q: "Classify the words by vowel sound /æ/ vs /e/: catch, tense, left, mad, scratch, neck, sent, hatch, fresh, den, drench, sketch, flat, fleck, crack.", a: "/æ/: catch, mad, scratch, hatch, flat, crack. /e/: tense, left, neck, sent, fresh, den, drench, sketch, fleck.", lo: 40, marks: 4 }
+  ],
+  HOTS: [
+    { q: "What qualities made C.V. Raman a successful scientist, and how can you apply them in your own life?", a: "Raman's deep curiosity, persistence despite setbacks, and dedication to inquiry made him a pioneer. In daily life, we can apply these traits by asking 'why', reading widely, and staying committed to learning.", lo: 3, marks: 5 },
+    { q: "Imagine you are the little busy bee in the poem. Describe your daily routine, teamwork, and message to young learners.", a: "As a busy bee, I wake early, visit flowers for nectar, build hexagonal wax cells, and store sweet honey with my fellow bees. I remind students to work with skill, stay active, and treasure every hour.", lo: 46, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 3: JAMAICAN FRAGMENT & POEM: NO MEN ARE FOREIGN ---------- */
+u3: {
+  code: "Unit 3",
+  category: "Main",
+  name: "Jamaican Fragment & Poem: No Men Are Foreign",
+  los: [3, 5, 16, 18, 26, 29, 31, 36, 37, 40, 41, 51, 54],
+  MCQ: [
+    { q: "Identify the part of speech of the underlined word: 'She runs very fast.'", options: ["Noun", "Verb", "Adverb", "Adjective"], a: "Adverb", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'He and his brother went to the market.'", options: ["Preposition", "Conjunction", "Article", "Noun"], a: "Conjunction", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: 'They sat under the tree.'", options: ["Conjunction", "Verb", "Preposition", "Adverb"], a: "Preposition", lo: 36 },
+    { q: "Choose the correct articles: 'I saw ____ elephant at ____ zoo.'", options: ["a, an", "an, the", "the, a", "an, a"], a: "an, the", lo: 36 },
+    { q: "Choose the correct articles: '____ sun rises in ____ east.'", options: ["a, the", "an, the", "The, the", "the, an"], a: "The, the", lo: 36 },
+    { q: "Choose the correct articles: 'She is ____ honest girl in ____ whole class.'", options: ["a, an", "an, the", "the, a", "a, the"], a: "an, the", lo: 36 },
+    { q: "What is the rhyme scheme of the poem 'No Men Are Foreign'?", options: ["ABAB", "AABB", "ABCB", "Free verse (no rhyme scheme)"], a: "Free verse (no rhyme scheme)", lo: 31 },
+    { q: "Choose the synonym for 'foreign' as used in the title 'No Men Are Foreign'.", options: ["Known", "Strange", "Native", "Friendly"], a: "Strange", lo: 37 },
+    { q: "Which line uses a metaphor to show human unity?", options: ["Their hands are ours", "No men are strange", "Beneath all uniforms, a single body breathes", "They, too, are aware of sun"], a: "Beneath all uniforms, a single body breathes", lo: 31 },
+    { q: "Identify the poetic device in 'Remember, no men are strange, no countries foreign.'", options: ["Repetition", "Simile", "Irony", "Enjambment"], a: "Repetition", lo: 31 },
+    { q: "Choose the antonym for the word 'peace' in the poem's theme.", options: ["Silence", "Calm", "War", "Rest"], a: "War", lo: 36 },
+    { q: "The synonym for the word 'outrage' is ____.", options: ["joy", "calm", "anger", "respect"], a: "anger", lo: 36 }
+  ],
+  FILL: [
+    { q: "Homophone: 'The wind will ______ the leaves away.' (blow / blue)", a: "blow", lo: 18 },
+    { q: "Homophone: 'She wore a beautiful ______ dress.' (blue / blew)", a: "blue", lo: 18 },
+    { q: "Homophone: 'He ate the whole ______ of bread.' (piece / peace)", a: "piece", lo: 18 },
+    { q: "Prefix opposite: 'The answer was correct, but your answer is ______.'", a: "incorrect", lo: 36 },
+    { q: "Prefix opposite: 'She is polite, you should not be ______.'", a: "impolite", lo: 36 },
+    { q: "Prefix opposite: 'His handwriting is legible, yours is ______.'", a: "illegible", lo: 36 },
+    { q: "Past perfect: 'She ______ (finish) her homework before dinner.'", a: "had finished", lo: 36 },
+    { q: "Past perfect: 'They ______ (leave) the house when the rain started.'", a: "had left", lo: 36 },
+    { q: "According to 'No Men Are Foreign', what covers all human bodies in the end?", a: "the same earth", lo: 3 },
+    { q: "What do all people share according to 'No Men Are Foreign'?", a: "the same earth and human emotions", lo: 3 }
+  ],
+  SHORT: [
+    { q: "Why was the narrator surprised when he saw the two little boys playing?", a: "The narrator was surprised to see a black boy and a white boy playing together happily as equals without any racial discrimination.", lo: 3, marks: 2 },
+    { q: "What was the narrator's 'exercise', and what did he see on his way home the first day?", a: "His exercise was walking to the railway lines in the morning and back in the evening; on the first day he saw a black boy commanding a white boy.", lo: 3, marks: 2 },
+    { q: "Why did the narrator feel disturbed on the first day, and what changed the next day?", a: "Adults' racial bias made him wonder why a white boy obeyed a black boy; the next day the white boy gave orders and the black boy obeyed, showing they were only playing.", lo: 29, marks: 2 },
+    { q: "What lesson did the narrator learn from the two boys?", a: "The narrator realized he had been stupid to judge children by race—children do not care about colour and treat each other as equals.", lo: 29, marks: 2 },
+    { q: "Why does the poet discourage war and hatred in 'No Men Are Foreign'?", a: "Because hatred divides people who are fundamentally alike, and war brings destruction and harm to all of us on the shared earth.", lo: 29, marks: 2 },
+    { q: "What do 'uniforms' represent in the poem 'No Men Are Foreign'?", a: "Uniforms represent external divisions like nationality or army, while beneath them all humans share one body and one life.", lo: 31, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Describe the physical appearance of the two boys in 'Jamaican Fragment'.", a: "One boy (around five) was sturdy and very dark with coarse hair and coal-black eyes; the other (around four) was white with light brown hair and hazel (reddish-brown) eyes, both in blue shirts and khaki pants.", lo: 26, marks: 3 },
+    { q: "Compare the narrator's thinking on the first day and the second day.", a: "On the first day, seeing the black boy command, the narrator felt disturbed by racial assumptions; on the second day, seeing the white boy command, he realized it was harmless role-play and laughed at his own bias.", lo: 26, marks: 3 },
+    { q: "Identify the words with the /ɑː/ vowel sound in: 'Last March, we went on a trip to a large farm. The path was long and calm, with grass on both sides. We saw a farmer feeding his animals in the barn. He had a sharp tool and wore a dark scarf.'", a: "March, large, farm, path, calm, farmer, barn, sharp, dark, scarf.", lo: 40, marks: 3 },
+    { q: "Read the beach picnic paragraph (played games, built sand castles, collected shells, kite, sandwiches, fruits, juice) and answer: (a) Where did they go? (b) What did children do? (c) Lunch items?", a: "(a) To the beach. (b) Played games, built sand castles, collected sea shells, and flew a kite. (c) Sandwiches, fruits, and juice.", lo: 3, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Fill in the blanks with past tense verbs [wake, brush, take, have, leave, meet, walk, reach, attend]: 'Yesterday Rina ____ up early, ____ her teeth, ____ a shower, ____ a quick breakfast, and ____ for school.'", a: "woke, brushed, took, had, left (and met her friend, walked, reached school on time, attended classes).", lo: 36, marks: 4 },
+    { q: "Match the text types: (1) News Report (fire in central market) (2) Railway Time Table (Express 101, Mail 202) (3) Score Board (India vs Australia) (4) Poem (5) Conversation.", a: "1–Text C (News Report); 2–Text D (Time Table); 3–Text E (Score Board); 4–Text A (Poem); 5–Text B (Conversation).", lo: 5, marks: 4 },
+    { q: "Read the festival silk saree ad ('Festival Offer: Special Rebate 20% to 30%', Kanchipuram, Aarani, Pochampalli silks, 127 Shankar Street, Coimbatore-1): (a) Discount? (b) Silk varieties? (c) Shop location?", a: "(a) 20% to 30% rebate. (b) Kanchipuram, Aarani, and Pochampalli silks. (c) No. 127, Shankar Street, Coimbatore-1.", lo: 51, marks: 4 },
+    { q: "Match traffic signs with rules: (A) No Entry (B) Pedestrian Crossing (C) School Ahead (D) No Overtaking (E) Stop.", a: "A–Vehicles not allowed to enter; B–People can cross safely here; C–Children may cross nearby; D–Do not pass another vehicle; E–Drivers must stop completely.", lo: 51, marks: 4 }
+  ],
+  HOTS: [
+    { q: "How can the message of 'Jamaican Fragment' and 'No Men Are Foreign' be applied in today's world?", a: "Both texts remind us that prejudices of race, caste, or nationality are man-made. Applying their message means treating everyone with equality, empathy, and respect, and resolving conflicts peacefully.", lo: 29, marks: 5 },
+    { q: "Explain how 'No Men Are Foreign' promotes peace and brotherhood through nature and shared human experiences.", a: "The poet points out that all people breathe the same air, use the same sun, water, and earth, and experience hunger, labour, and love alike—proving we are one human family and war harms us all.", lo: 29, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 4: THE BOY WHO ASKED FOR MORE & POEM: FOR A FIVE YEAR OLD ---------- */
+u4: {
+  code: "Unit 4",
+  category: "Main",
+  name: "The Boy Who Asked for More & Poem: For a Five Year Old",
+  los: [2, 3, 4, 15, 18, 19, 20, 23, 26, 29, 32, 36, 37, 40, 42, 52],
+  MCQ: [
+    { q: "Identify the part of speech of the underlined word: 'The baby cried loudly.'", options: ["Noun", "Pronoun", "Adverb", "Adjective"], a: "Adverb", lo: 18 },
+    { q: "Identify the part of speech of the underlined word: 'Oliver was a kind boy.'", options: ["Noun", "Adjective", "Verb", "Pronoun"], a: "Adjective", lo: 18 },
+    { q: "Identify the part of speech of the underlined word: 'Oliver and his companions were always hungry.'", options: ["Noun", "Conjunction", "Verb", "Pronoun"], a: "Conjunction", lo: 18 },
+    { q: "Choose the suitable antonym for 'poor' in 'Oliver was born in the poor house.'", options: ["big", "small", "rich", "large"], a: "rich", lo: 36 },
+    { q: "Choose the suitable antonym for 'strong' in 'Rama was a strong boy.'", options: ["week", "weak", "thin", "pale"], a: "weak", lo: 36 },
+    { q: "Choose the suitable antonym for 'beautiful' in 'Suma is a beautiful girl.'", options: ["mad", "attractive", "ugly", "handsome"], a: "ugly", lo: 36 },
+    { q: "Choose the right wh-question for: 'This novel was written in 1946.'", options: ["When was the novel written?", "Where was the novel written?", "Why was the novel written?", "How was the novel written?"], a: "When was the novel written?", lo: 37 },
+    { q: "Choose the right wh-question for: 'The briefcase was stolen at the station.'", options: ["When was the briefcase stolen?", "Where was the briefcase stolen?", "Why was the briefcase stolen?", "How was the briefcase stolen?"], a: "Where was the briefcase stolen?", lo: 37 },
+    { q: "The synonym of the word 'purveyed' is ____.", options: ["spread", "delivered", "brought", "called"], a: "delivered", lo: 18 },
+    { q: "The antonym of the word 'kind' is ____.", options: ["cruel", "bad", "angry", "rude"], a: "cruel", lo: 36 },
+    { q: "The creature mentioned in the poem 'For a Five Year Old' is a ____.", options: ["snake", "butterfly", "housefly", "snail"], a: "snail", lo: 18 },
+    { q: "Which word rhymes with 'rain'?", options: ["listen", "explain", "man", "nation"], a: "explain", lo: 31 }
+  ],
+  FILL: [
+    { q: "Prefix antonym: 'The teacher asked the student to ______ (write) the essay.'", a: "rewrite", lo: 40 },
+    { q: "Prefix antonym: 'The new employee was ______ (happy) on her first day.'", a: "unhappy", lo: 40 },
+    { q: "Prefix antonym: 'The new policy is ______ (fair) to certain groups.'", a: "unfair", lo: 40 },
+    { q: "Noun form of 'invent' is ______.", a: "invention", lo: 36 },
+    { q: "Noun form of 'suggest' is ______.", a: "suggestion", lo: 36 },
+    { q: "Odd word out in [weak, pale, robust, thin]: ______.", a: "robust", lo: 12 },
+    { q: "Modal verb: '______ you come with me to the hospital?' (will / does)", a: "Will", lo: 36 },
+    { q: "Yes/No question for 'Nisha is a teacher': ______?", a: "Is Nisha a teacher?", lo: 19 },
+    { q: "Synonym pair: 'thrill' = ______; 'begin' = ______.", a: "excite; start", lo: 36 },
+    { q: "Adverb completion: 'I speak to my parents ______.' (politely / angrily)", a: "politely", lo: 36 }
+  ],
+  SHORT: [
+    { q: "Who was Oliver Twist, and where was he born?", a: "Oliver Twist was an orphan boy born in the poorhouse of a little town on a cold dark winter night.", lo: 2, marks: 2 },
+    { q: "Why was a 'council' held by the boys, and what did they decide?", a: "The boys were always half-starved on small bowls of gruel; they held a council and chose Oliver by lot to ask the master for more gruel.", lo: 2, marks: 2 },
+    { q: "What punishment did Oliver get for 'asking for more'?", a: "The master struck him and complained to Mr. Bumble, who locked Oliver up in a room to spend the night alone as punishment.", lo: 3, marks: 2 },
+    { q: "How can you say that Oliver's mother was a poor woman?", a: "She was found lying in the street with worn-out, torn shoes after walking some distance, and died right after Oliver was born.", lo: 3, marks: 2 },
+    { q: "What does the mother tell the child in 'For a Five Year Old', and why?", a: "She tells the child to carry the snail gently outside onto a daffodil so it won't crawl on the floor and get crushed under someone's foot.", lo: 32, marks: 2 },
+    { q: "Why does the mother say 'A kind of faith prevails'?", a: "She reflects that though she has acted harshly in the past, her young child's gentle heart can still be guided toward kindness by words and care.", lo: 32, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Briefly explain the circumstances under which Oliver Twist was born.", a: "Oliver was born in a poorhouse on a cold winter night to an unknown poor mother who had collapsed in the street with torn shoes. A hastily called doctor and an old pauper woman attended the birth, and his mother died soon after.", lo: 3, marks: 3 },
+    { q: "Narrate the events that led to Oliver being locked up in a room.", a: "Half-starved boys in the workhouse grew desperate for more food and chose Oliver to ask for a second bowl of gruel at supper. When Oliver asked 'Please, sir, I want some more', the master hit him and Mr. Bumble locked him in a room alone for the night.", lo: 3, marks: 3 },
+    { q: "Write a short biographical paragraph on Ruskin Bond (Born 19 May 1934, Kasauli, H.P.; Novelist & short story writer; Kendra Sahitya Academy Award 1992).", a: "Ruskin Bond is a celebrated Indian novelist and short story writer born on 19 May 1934 in Kasauli, Himachal Pradesh. Known for simple, heartwarming stories about nature and hill life, he received the Kendra Sahitya Academy Award in 1992.", lo: 42, marks: 3 },
+    { q: "Bring out the summary of the poem 'For a Five Year Old' in your own words.", a: "A mother asks her five-year-old son to move a snail safely onto a daffodil outside. Reflecting on her own past harshness and the innocence of childhood, she realizes how gentle guidance shapes a child's kindness.", lo: 2, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Read the passage on healthy vs. junk food and answer: (a) What are the benefits of eating healthy food? (b) Why should junk food consumption be limited?", a: "(a) Fruits, vegetables, and whole grains provide nutrients, vitamins, and energy, boost immunity, and lower chronic disease risk. (b) Junk food has excess unhealthy fats, sugar, and salt that cause obesity and heart issues.", lo: 44, marks: 4 },
+    { q: "Look at the picture of children sweeping and cleaning the surroundings: (a) What are the children doing? (b) What message does the picture give?", a: "(a) Cleaning the surroundings together. (b) We should keep our surroundings clean and protect our environment.", lo: 23, marks: 4 },
+    { q: "Narrate the story 'The Lion and the Mouse' from the clues (lion spares mouse -> lion caught in hunter's net -> mouse gnaws ropes -> lion freed).", a: "A sleeping lion spared a tiny mouse who begged for mercy. Later, when the lion was trapped in a hunter's net, the mouse heard his roar, gnawed through the ropes with sharp teeth, and freed him. Moral: Kindness is never wasted.", lo: 43, marks: 4 },
+    { q: "How would you handle a situation where snakes and frogs frequently enter your home and garden, and how would you deter them safely?", a: "Seal wall/door cracks, clear standing water and clutter that attract insects/frogs, keep garden trimmed, and call wildlife rescue/experts instead of harming creatures.", lo: 20, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Evaluate the contradiction in 'For a Five Year Old': how does the mother console herself, and what does it teach parents and elders?", a: "Though she recalls past cruelty such as trapping mice or shooting birds, she consoles herself that children are innocent and can be guided into empathy. It teaches elders to practise the kindness they preach.", lo: 32, marks: 5 },
+    { q: "Narrate a real-life playground experience or a moral story (such as 'The Boy Who Cried Wolf') and explain its lasting lesson.", a: "A shepherd boy repeatedly cried 'Wolf!' as a false alarm until villagers stopped believing him; when a real wolf came, no one arrived to help. It teaches that dishonesty destroys trust when it is needed most.", lo: 52, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 5: THE SWAN AND THE PRINCESS & POEM: SOMEBODY'S MOTHER ---------- */
+u5: {
+  code: "Unit 5",
+  category: "Main",
+  name: "The Swan and the Princess & Poem: Somebody's Mother",
+  los: [3, 5, 15, 16, 18, 20, 26, 29, 31, 36, 37, 39, 40, 48],
+  MCQ: [
+    { q: "Choose the correct suffix: 'The teacher was very ____ (help) to her students.'", options: ["helpful", "helped", "helping", "helps"], a: "helpful", lo: 36 },
+    { q: "Choose the correct suffix: 'The ____ (beauty) sunset was admired by all.'", options: ["beautifully", "beautify", "beauties", "beautiful"], a: "beautiful", lo: 36 },
+    { q: "Choose the correct suffix: 'The ____ (kind) of strangers touched my heart.'", options: ["kindness", "kindly", "kindle", "kinder"], a: "kindness", lo: 36 },
+    { q: "Choose the correctly spelt word:", options: ["receive", "recieve", "reseive", "receve"], a: "receive", lo: 36 },
+    { q: "Choose the word with the correct prefix: 'The ____ (agreement) between the two parties led to a stalemate.'", options: ["agreement", "disagreement", "readjustment", "disarray"], a: "disagreement", lo: 36 },
+    { q: "Choose the correct preposition: 'The book is ____ the table.'", options: ["on", "from", "at", "far"], a: "on", lo: 36 },
+    { q: "Choose the correct preposition: 'The city is famous ____ its historical landmarks.'", options: ["about", "of", "on", "for"], a: "for", lo: 36 },
+    { q: "Identify the language function: \"I'm so sorry to hear that you're feeling unwell.\"", options: ["Apology", "Sympathy", "Gratitude", "Congratulations"], a: "Sympathy", lo: 39 },
+    { q: "Identify the language function: \"Could you please pass the salt?\"", options: ["Request", "Order", "Suggestion", "Statement"], a: "Request", lo: 39 },
+    { q: "Identify the language function: \"Congratulations on your new job!\"", options: ["Sympathy", "Apology", "Congratulations", "Gratitude"], a: "Congratulations", lo: 39 },
+    { q: "Identify the part of speech of the underlined word: 'She finished her project quickly.'", options: ["Adjective", "Adverb", "Verb", "Noun"], a: "Adverb", lo: 36 },
+    { q: "Identify the part of speech of the underlined word: \"Oh! no, I forgot my phone.\"", options: ["Interjection", "Conjunction", "Preposition", "Article"], a: "Interjection", lo: 36 }
+  ],
+  FILL: [
+    { q: "Correct the misspelt word 'recieved': ______.", a: "received", lo: 36 },
+    { q: "Correct the misspelt word 'inteligent': ______.", a: "intelligent", lo: 36 },
+    { q: "Preposition: 'The cat hid ______ the table.'", a: "under", lo: 36 },
+    { q: "Preposition: 'The river Hooghly flows ______ Kolkata.'", a: "through", lo: 36 },
+    { q: "Passive voice: 'The peon opened the gate.' → 'The gate ______ by the peon.'", a: "was opened", lo: 36 },
+    { q: "Noun form of 'educate' is ______.", a: "education", lo: 36 },
+    { q: "Homophone pair: 'The ______ (knight / night) rode into the castle under the cover of ______.'", a: "knight, night", lo: 36 },
+    { q: "Infinitive in 'Vani went to market to bring vegetables': ______.", a: "to bring", lo: 36 },
+    { q: "Who is the poet of 'Somebody's Mother'? ______.", a: "Mary Dow Brine", lo: 3 },
+    { q: "Rhyming pair from [grey, eye, snow, long, day, slow]: grey – ______, eye – ______.", a: "day; by (or snow – slow)", lo: 31 }
+  ],
+  SHORT: [
+    { q: "What was Devadatta's complaint against Prince Siddhartha?", a: "Devadatta complained that Siddhartha had taken away the swan that he had shot with his arrow.", lo: 3, marks: 2 },
+    { q: "How did the swan react, and what lesson do we learn from Siddhartha's action?", a: "The swan flew to Siddhartha for protection; it teaches us that compassion and saving life are greater than cruelty and pride.", lo: 3, marks: 2 },
+    { q: "How does the story contrast Siddhartha and Devadatta's personalities?", a: "Siddhartha is gentle, loving, and protective of life, whereas Devadatta is harsh, proud, and cruel in hurting an innocent bird.", lo: 29, marks: 2 },
+    { q: "Why was the old woman hesitating to cross the street in 'Somebody's Mother'?", a: "She was old, frail, and slow, and feared being knocked down in the busy street traffic.", lo: 3, marks: 2 },
+    { q: "Describe the old woman and how the boy helped her in 'Somebody's Mother'.", a: "The old woman was grey-haired, bent with age, and feeble; the young boy held her hand and guided her safely across the street.", lo: 29, marks: 2 },
+    { q: "Listen to the missing-boy announcement (Chandru, stall 10, blue jeans short & white shirt): (a) Why is he crying? (b) Where should parents collect him?", a: "(a) He is crying for his parents. (b) From the control room.", lo: 5, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Explain how the swan decided the case and how the story portrays kindness vs. cruelty.", a: "When called in the court, the swan chose Siddhartha who cared for it rather than Devadatta who wounded it. The story contrasts healing compassion with destructive cruelty.", lo: 29, marks: 3 },
+    { q: "Change into passive voice: (a) Siddhartha nursed the swan back to health. (b) The chief minister distributed the prizes. (c) The boys played cricket.", a: "(a) The swan was nursed back to health by Siddhartha. (b) The prizes were distributed by the chief minister. (c) Cricket was played by the boys.", lo: 36, marks: 3 },
+    { q: "What lesson is conveyed about kindness and compassion in 'Somebody's Mother'?", a: "Even a simple, unselfish act of helping a helpless elder shows true character and brings warmth and dignity to someone's life without expecting reward.", lo: 29, marks: 3 },
+    { q: "Write a formal leave letter to your class teacher requesting 3 days' leave for a family function with your father's consent.", a: "Address the Class Teacher with date, subject ('Request for Leave'), state the reason and dates, mention parent's consent and promise to complete missed notes, and sign off respectfully.", lo: 16, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Write a personal letter to your father requesting Rs. 500 for a school excursion (mentioning test performance, destination, and date).", a: "Include sender address, date, salutation ('Dear Father'), test progress, excursion details and Rs. 500 request, and affectionate closing.", lo: 16, marks: 4 },
+    { q: "Write an official letter to the Commissioner, BBMP, requesting street lights in your locality (mentioning safety issues and benefits).", a: "Include sender/recipient details, subject ('Installation of Street Lights'), dark street safety concerns, benefits for residents/students, and formal sign-off.", lo: 16, marks: 4 },
+    { q: "Read 'The Little Turtle' (lived in a box, swam in puddle, climbed rocks, snapped at mosquito, flea, minnow, and poet) and answer: (a) Where did it live? (b) What did it snap at?", a: "(a) In a box (and swam in a puddle / climbed rocks). (b) It snapped at a mosquito, a flea, a minnow, and the poet.", lo: 3, marks: 4 },
+    { q: "Describe the village scene picture (farmer weaving/working, women spinning thread, cattle, poultry, well) in 4–5 sentences.", a: "The picture depicts a peaceful rural scene where villagers are engaged in traditional occupations like weaving and spinning thread. Domestic animals and birds move around the courtyard while people gather water near the village well.", lo: 20, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Compare 'The Swan and the Princess' and 'Somebody's Mother': how do both encourage kindness, and mention one similarity and one difference.", a: "Both encourage empathy toward vulnerable beings. Similarity: helping someone in need sets a noble example. Difference: one is a prose story about protecting an injured swan, while the other is a poem about guiding an elderly woman across a street.", lo: 48, marks: 5 },
+    { q: "Compare Siddhartha and Devadatta's values and actions, and explain why kindness vs. cruelty remains relevant today.", a: "Siddhartha values peace and mercy while Devadatta acts on ego and force. In today's world, bullying, intolerance, and neglect of elders/animals make everyday kindness vital for a peaceful society.", lo: 26, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 6: ALL THE WORLD HER STAGE & POEM: COROMANDEL FISHERS ---------- */
+u6: {
+  code: "Unit 6",
+  category: "Main",
+  name: "All the World Her Stage & Poem: Coromandel Fishers",
+  los: [1, 3, 12, 16, 20, 26, 27, 29, 31, 32, 36, 37, 39, 41],
+  MCQ: [
+    { q: "Choose the correct synonym for the underlined word: 'Sai was a plump little girl.'", options: ["fat", "lean", "round", "small"], a: "fat", lo: 37 },
+    { q: "Choose the correct synonym for the underlined word: 'Appa spoke grimly.'", options: ["cheerfully", "sadly", "seriously", "wisely"], a: "seriously", lo: 37 },
+    { q: "Choose the correct past tense form: 'Sai ____ very respectfully to her grandfather.'", options: ["speaks", "spoke", "spoken", "speak"], a: "spoke", lo: 36 },
+    { q: "Choose the correct past tense form: 'Her face ____ as she sat sadly.'", options: ["crumples", "had crumpled", "crumpled", "crumpling"], a: "crumpled", lo: 36 },
+    { q: "Choose the correct past tense form: 'She ____ on a book by mistake.'", options: ["stepping", "stepped", "was stepping", "steps"], a: "stepped", lo: 36 },
+    { q: "Choose the adjective in: 'Sai's story was fantastic.'", options: ["Sai's", "story", "was", "fantastic"], a: "fantastic", lo: 36 },
+    { q: "Choose the adjective in: 'It was a traditional game.'", options: ["traditional", "game", "it", "was"], a: "traditional", lo: 36 },
+    { q: "In 'Coromandel Fishers', 'The sea is our mother' uses which figure of speech?", options: ["Metaphor", "Simile", "Personification", "Apostrophe"], a: "Metaphor", lo: 31 },
+    { q: "Identify the language function in 'Let us gather our nets.'", options: ["Request", "Warning", "Command / Call to action", "Question"], a: "Command / Call to action", lo: 39 },
+    { q: "Identify the plural of the word 'comrade'.", options: ["Comrads", "Comrades", "Comrade", "Comradses"], a: "Comrades", lo: 36 },
+    { q: "'Wake' is the opposite of:", options: ["Rise", "Pray", "Call", "Sleep"], a: "Sleep", lo: 37 },
+    { q: "'Leaping wealth of the tide' in 'Coromandel Fishers' refers to:", options: ["Fish", "Wind", "Waves", "Nets"], a: "Fish", lo: 3 }
+  ],
+  FILL: [
+    { q: "Antonym of 'hot' in 'The room was very hot, but outside it was very ______.'", a: "cold", lo: 37 },
+    { q: "Antonym of 'rich' in 'The rich man helped the ______ family.'", a: "poor", lo: 37 },
+    { q: "Comparative degree: 'The car is as fast as the bike.' → 'The car is ______ than the bike.'", a: "faster", lo: 36 },
+    { q: "Article: 'I would like to become ______ astronaut.'", a: "an", lo: 36 },
+    { q: "Article: 'Germany is ______ European country.'", a: "a", lo: 36 },
+    { q: "Story pyramid (Main character): ______.", a: "Sai (Sai Paranjpye)", lo: 1 },
+    { q: "Poet of 'Coromandel Fishers': ______.", a: "Sarojini Naidu", lo: 3 },
+    { q: "Expression meaning 'Fishermen': '______ of the sea'.", a: "sons", lo: 32 },
+    { q: "Expression meaning 'Sunset': 'at the ______ of the sun'.", a: "fall", lo: 32 },
+    { q: "Unscramble 'ehtaewl' (connected to the sea): ______.", a: "wealth", lo: 37 }
+  ],
+  SHORT: [
+    { q: "How did Sai's grandfather support her, and who was he?", a: "Her grandfather, Sir R.P. Paranjpye (India's first senior wrangler), encouraged her storytelling and creativity and taught her to respect books.", lo: 3, marks: 2 },
+    { q: "Write a brief note on Sai's childhood talent.", a: "Young Sai Paranjpye had a lively imagination, made up stories, acted, and entertained friends, growing into a famous writer and theatre/film director.", lo: 3, marks: 2 },
+    { q: "Who are the 'comrades' of the fishermen, and what is sweeter than the sands at moonlight?", a: "The waves are the fishermen's comrades; the kiss of the sea spray and dance of the wild foam are sweeter than the sands at moonlight.", lo: 3, marks: 2 },
+    { q: "Why should the fishermen not delay to start their work?", a: "Because dawn is breaking, the sea-gull calls, and the morning breeze/tide invites them to set out early for a good catch.", lo: 29, marks: 2 },
+    { q: "What is the shade of the glade described as, and what lies asleep in the arms of dawn?", a: "The shade of the glade is described as sweet; the wind lies asleep in the arms of dawn like a child.", lo: 3, marks: 2 },
+    { q: "Read Chiranth's leave letter (wedding at Sri Govinda Temple, Udupi, 3rd–4th Feb): what is he requesting and why?", a: "Chiranth is requesting three days' leave to attend his sister's wedding in Udupi.", lo: 3, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Describe the incident in the library when Sai stepped on a book.", a: "When Sai accidentally stepped on a book while rushing in the library, her grandfather gently but firmly taught her to treat books with respect and ask forgiveness of the book.", lo: 26, marks: 3 },
+    { q: "How was Sai able to win over her friends, and what fascinated her as a child?", a: "She was fascinated by stories, drama, and stagecraft, and won over her friends with her imaginative tales, humour, and playfulness.", lo: 29, marks: 3 },
+    { q: "Explain how the relationship between the fishermen and the sea is described in 'Coromandel Fishers'.", a: "The fishermen view the sea as a nurturing mother who feeds them, the wind as a sleeping child at dawn, and the waves as trusted comrades on their voyage.", lo: 29, marks: 3 },
+    { q: "What message does the leader give to his fellow fishermen, and why is the spray called 'sweet'?", a: "He urges them to rise with the morning light, answer the sea-gull's call, and row out boldly; the spray feels 'sweet' because they love the freedom and joy of life on the sea.", lo: 29, marks: 3 }
+  ],
+  APPLY: [
+    { q: "What surprise awaited Sai one day when she came home from school?", a: "Her home was decorated for a traditional doll's wedding with music/band, a groom on a steed, festive chanting, and Sai dressed as the bride's mother.", lo: 26, marks: 4 },
+    { q: "Write a letter from Sai to her friend Asha describing the fun of the doll's wedding.", a: "Greet Asha warmly, describe the decorated house, band, groom on a horse, chanting, and joy of the doll's wedding game, and sign off as Sai.", lo: 16, marks: 4 },
+    { q: "Draft a poster for a school Storytelling Contest (include event title, date, time, venue, theme, and registration).", a: "Title: Storytelling Contest; Theme: Magical Tales & Imagination; Date, Time & Venue boxes; Prizes & Registration details with English teacher.", lo: 20, marks: 4 },
+    { q: "Complete a short dialogue between two fishermen planning their morning trip on a calm sea.", a: "Fisher 1: 'Let's check our nets and sail out early—the sea is calm today.' Fisher 2: 'Yes, the breeze is favourable and we'll bring a good catch.'", lo: 41, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Write a character sketch of Sai's grandfather highlighting his achievements, values, and bond with Sai.", a: "Sir R.P. Paranjpye was an eminent mathematician and educator who valued creativity, discipline, and reverence for books, nurturing Sai's artistic confidence with warmth and wisdom.", lo: 26, marks: 5 },
+    { q: "What do the lines of 'Coromandel Fishers' suggest about the fishermen's daily life and central theme?", a: "Their daily life demands early rising, courage, and unity amid ocean risks. The central theme celebrates bravery, hard work, comradeship, and harmony with the sea.", lo: 27, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 7: THE EMPEROR'S NEW CLOTHES & POEM: MACHINE ---------- */
+u7: {
+  code: "Unit 7",
+  category: "Main",
+  name: "The Emperor's New Clothes & Poem: Machine",
+  los: [1, 3, 5, 12, 17, 26, 29, 31, 33, 36, 37, 49, 50],
+  MCQ: [
+    { q: "Choose the suitable preposition: 'The book is ____ the table.'", options: ["of", "from", "at", "on"], a: "on", lo: 36 },
+    { q: "Choose the suitable preposition: 'The bird is kept ____ the cage.'", options: ["at", "on", "in", "during"], a: "in", lo: 36 },
+    { q: "Choose the suitable preposition: 'The park is ____ my house.'", options: ["of", "to", "on", "beside"], a: "beside", lo: 36 },
+    { q: "What is the opposite of 'foolish'?", options: ["quick", "wise", "happy", "big"], a: "wise", lo: 37 },
+    { q: "What is the synonym of 'happy'?", options: ["sad", "angry", "joyful", "tired"], a: "joyful", lo: 37 },
+    { q: "A person who travels to space is called an ____.", options: ["Scientist", "Doctor", "Astronaut", "Engineer"], a: "Astronaut", lo: 37 },
+    { q: "Choose the correct verb form: 'If I ____ hard, I will pass the exam.'", options: ["study", "studies", "studying", "will study"], a: "study", lo: 37 },
+    { q: "Choose the correct verb form: 'By the time I arrived, they ____ their project.'", options: ["finish", "finishes", "had finished", "has finished"], a: "had finished", lo: 37 },
+    { q: "Choose the correct verb form: 'I ____ a book when my phone rang.'", options: ["read", "reads", "was reading", "am reading"], a: "was reading", lo: 37 },
+    { q: "Choose the correctly spelt word:", options: ["comprahand", "comprohand", "comprehend", "comprahend"], a: "comprehend", lo: 36 },
+    { q: "Places underground from where minerals are dug out are called:", options: ["heavens", "pits", "mines", "furnaces"], a: "mines", lo: 3 },
+    { q: "'If you make a slip in handling us you die' — 'make a slip' means:", options: ["Write a slip", "Make something", "Prepare a slip", "Make a mistake"], a: "Make a mistake", lo: 37 }
+  ],
+  FILL: [
+    { q: "Antonym of 'broad' in 'City roads are very broad, but village roads are ______.'", a: "narrow", lo: 37 },
+    { q: "Antonym of 'accepted' in 'I accepted the offer, but she ______.'", a: "refused", lo: 37 },
+    { q: "Phrasal verb: 'The car ______ (broke down / gave up) in the middle of the highway.'", a: "broke down", lo: 37 },
+    { q: "Phrasal verb: 'The teacher ______ (brought up / pulled through) an interesting topic.'", a: "brought up", lo: 37 },
+    { q: "Word form: 'Cricket is an ______ (interest) game.'", a: "interesting", lo: 36 },
+    { q: "Word form: 'A tailor takes ______ (measure) before stitching clothes.'", a: "measurement", lo: 36 },
+    { q: "Reported speech: He said, \"I am leaving now.\" → He said that he was leaving ______.", a: "then", lo: 36 },
+    { q: "Correct plural/uncountable word: 'Please give me some ______ (informations).'", a: "information", lo: 36 },
+    { q: "Figure of speech in 'The wind howled through the trees': ______.", a: "Personification", lo: 31 },
+    { q: "Figure of speech in 'The thunder rumbled like a hungry stomach': ______.", a: "Simile", lo: 31 }
+  ],
+  SHORT: [
+    { q: "How were the supposed magic clothes different from ordinary clothes?", a: "The weavers claimed the magic cloth was invisible to anyone foolish or unfit for office, whereas ordinary clothes are visible to everyone and really exist.", lo: 3, marks: 2 },
+    { q: "Why did the Emperor pretend to see the clothes, and what was most important to him?", a: "He pretended to see them so he would not look foolish or unfit; new, fine clothes were the most important thing to him.", lo: 3, marks: 2 },
+    { q: "What would have happened if the old minister had told the truth to the Emperor?", a: "The Emperor might have called him a fool or unfit for his post and not punished the weavers.", lo: 29, marks: 2 },
+    { q: "What did the Emperor think he could do by wearing the invisible clothes?", a: "He thought he could judge who among his ministers was wise or foolish and fit or unfit for high office.", lo: 3, marks: 2 },
+    { q: "Mention tasks machines can do and what machines are incapable of doing.", a: "Machines pull, push, lift, print, and run engines rapidly, but they cannot feel love, hate, or human emotions or judge right from wrong.", lo: 3, marks: 2 },
+    { q: "Why do machines call themselves 'children of human brain', and name fuels they run on?", a: "Because humans invented and designed them using intelligence; they run on coal, water, oil, or electricity.", lo: 29, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Why did the Emperor feel ashamed, and write a brief character sketch of the Emperor.", a: "He was vain, obsessed with clothes, and afraid to admit truth over pride; when the child's innocent words exposed his nakedness, his vanity stood revealed.", lo: 26, marks: 3 },
+    { q: "Read the extract: \"I want new clothes.\" / \"Look, look Daddy, the Emperor has no clothes on at all.\" (a) Speakers? (b) Why did the child speak out?", a: "(a) The Emperor spoke the first line; a little child spoke the second to his father. (b) The child spoke honestly without fear or flattery.", lo: 3, marks: 3 },
+    { q: "Read the extract from 'Machine': \"We were taken from the ore-bed and the mine, / We were melted in the furnace and the pit.\" (a) Who is 'we'? (b) Where are ores taken from and melted?", a: "(a) Machines. (b) Ores are mined from ore-beds/mines and metals are melted in furnaces/pits.", lo: 3, marks: 3 },
+    { q: "Arrange the machine-making steps in sequence: mining ores, purifying ores, extracting metals by heating, purifying metals, moulding/hammering, making machines.", a: "1. Extract ores by mining; 2. Purify extracted ores; 3. Extract metals by heating; 4. Purify metals; 5. Shape by moulding/hammering; 6. Make tools and machines.", lo: 1, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Listen to the weather cues (dark clouds, swaying trees, umbrellas opening, Ravi closing windows and bringing clothes in): (a) Approaching weather? (b) Why bring clothes in? (c) Wind? (d) Clues?", a: "(a) Rain/storm approaching. (b) To keep clothes dry. (c) Blowing strongly. (d) Dark clouds, swaying trees, umbrellas.", lo: 5, marks: 4 },
+    { q: "Evaluate the three short dialogues (Manu returning lost wallet; Kareem on teamwork; Joseph & Jenny on planting trees) and give your opinion on each.", a: "Returning a lost wallet shows honesty; teamwork improves shared projects; planting trees keeps air clean and Earth healthy—all three reflect positive civic values.", lo: 12, marks: 4 },
+    { q: "Rewrite the jumbled story in sequence with punctuation: returning from school on a rainy evening – saw slipped old man – helped him stand and carried bag – old man blessed them – promised to help others.", a: "One rainy evening, two children returning from school saw an old man slip on the wet road. They quickly helped him stand, carried his bag, received his blessing, and promised to help others.", lo: 50, marks: 4 },
+    { q: "Write a review of the poem 'Machine' (Title, Poet, Main idea, Favourite idea, Moral, Rating).", a: "Poem: Machine by Rudyard Kipling. Main idea: Machines ease heavy work but lack human feelings. Moral: Use machines wisely while keeping human values supreme. Rating: 5/5.", lo: 49, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Were the weavers clever, and what qualities are essential for a wise ruler/king?", a: "The weavers were cunning tricksters who exploited vanity and fear of looking foolish. A good king needs wisdom, honesty, humility, justice, and care for people's welfare.", lo: 12, marks: 5 },
+    { q: "Explain how 'Machine' uses 'the Law by which we live' and warns humans, plus write 3–4 lines from a machine's point of view.", a: "Machines follow strict physical laws and cause harm if mishandled, warning us not to rely blindly on them. Speaking as a machine: 'I work day and night to lighten your load, yet I have no heart—guide me with care.'", lo: 33, marks: 5 }
+  ]
+},
+
+/* ---------- UNIT 8: LUTHER BURBANK & POEM: THE AXE IN THE WOOD ---------- */
+u8: {
+  code: "Unit 8",
+  category: "Main",
+  name: "Luther Burbank & Poem: The Axe in the Wood",
+  los: [1, 3, 5, 7, 12, 16, 20, 26, 28, 29, 31, 32, 36, 37, 40, 41, 47, 53],
+  MCQ: [
+    { q: "The antonym of the word 'correct' is:", options: ["uncorrect", "incorrect", "discorrect", "noncorrect"], a: "incorrect", lo: 36 },
+    { q: "Choose the correct linker: 'Rajesh is very happy ____ his mother has brought him a new dress.'", options: ["and", "because", "but", "if"], a: "because", lo: 37 },
+    { q: "The word 'say' rhymes with:", options: ["play", "fancy", "ready", "city"], a: "play", lo: 31 },
+    { q: "The synonym for the word 'glory' is:", options: ["clear", "look", "hot", "fame"], a: "fame", lo: 37 },
+    { q: "Choose the question tag: 'Luther Burbank is a well-known US plant breeder, ____?'", options: ["is he", "isn't he", "was he", "wasn't he"], a: "isn't he", lo: 36 },
+    { q: "Choose the question tag: 'Manasa was a singer, ____?'", options: ["was she", "is she", "wasn't she", "isn't she"], a: "wasn't she", lo: 36 },
+    { q: "Choose the infinitive in: 'Luther Burbank was interested to grow hundreds of varieties of apples.'", options: ["to grow", "grow", "interested", "of apples"], a: "to grow", lo: 36 },
+    { q: "Which word has two syllables?", options: ["park", "family", "pencil", "car"], a: "pencil", lo: 40 },
+    { q: "Which word has one syllable?", options: ["clatter", "direction", "school", "doctor"], a: "school", lo: 40 },
+    { q: "Which word has three syllables?", options: ["manager", "television", "kilo", "milk"], a: "manager", lo: 40 },
+    { q: "In 'The Axe in the Wood', what did the man strike the tree with?", options: ["knife", "axe", "sickle", "saw"], a: "axe", lo: 3 },
+    { q: "Who were watching the sight of the man cutting the tree?", options: ["Women", "People", "Woodcutters", "Children"], a: "People", lo: 3 }
+  ],
+  FILL: [
+    { q: "Collocation: 'Rich ______' (community / fruit).", a: "community", lo: 37 },
+    { q: "Collocation: 'Sweet ______' (memory / load).", a: "memory", lo: 37 },
+    { q: "Collocation: 'Street ______' (light / fruit).", a: "light", lo: 37 },
+    { q: "Same vowel sound as 'so' from [say, cook, toe, ear]: ______.", a: "toe", lo: 31 },
+    { q: "Article: 'Mr. Rajesh is ______ engineer.'", a: "an", lo: 36 },
+    { q: "Article: 'He studied in ______ university.'", a: "a", lo: 36 },
+    { q: "Preposition: 'Burbank was born ______ March 7th, 1849.'", a: "on", lo: 36 },
+    { q: "Synonym of 'hardy' (tough / fragile): ______.", a: "tough", lo: 37 },
+    { q: "Synonym of 'delighted' (sad / felt happy): ______.", a: "felt happy", lo: 37 },
+    { q: "Unscramble 'chatw' (from 'The Axe in the Wood'): ______.", a: "watch", lo: 37 }
+  ],
+  SHORT: [
+    { q: "How was Luther Burbank inspired to grow new varieties of plants?", a: "His love for nature and reading Charles Darwin's 'The Variation of Animals and Plants under Domestication' inspired him to breed improved plants.", lo: 3, marks: 2 },
+    { q: "How did grafting help Burbank in his plant experiments?", a: "Grafting allowed him to join desirable plant traits onto rootstocks and test hundreds of varieties quickly.", lo: 3, marks: 2 },
+    { q: "How did Burbank save space and speed up experiments on a single apple tree?", a: "By grafting as many as 526 different apple varieties onto one tree, he tested many strains in limited space and time.", lo: 26, marks: 2 },
+    { q: "Name some famous plants created by Luther Burbank and their special traits.", a: "He created varieties like the Russet Burbank potato, Shasta daisy, thornless blackberry, and spineless cactus for hardy yields and useful traits.", lo: 3, marks: 2 },
+    { q: "What message does the poem 'The Axe in the Wood' give us?", a: "It urges us to protect mature trees that take centuries to grow and value nature instead of cutting trees down thoughtlessly.", lo: 29, marks: 2 },
+    { q: "Write rhyming words for: deep, sight, tree, men.", a: "deep – keep; sight – height/light; tree – bee/free; men – hen/ten.", lo: 31, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "Write about Burbank's plant breeding experiments (such as cherry, blackberry, and Shasta daisy).", a: "Burbank crossed and selected plants to develop improved cherries, a nearly seedless/thornless blackberry, and the hardy white Shasta daisy, producing over 800 plant varieties.", lo: 26, marks: 3 },
+    { q: "Write a short paragraph from the profile of Luther Burbank (Born March 7, 1849, Lancaster, US; Pioneer in Agricultural Science; 800+ plant varieties).", a: "Luther Burbank was born on March 7, 1849, in Lancaster, USA. A pioneer in agricultural science, he developed more than 800 strains and varieties of plants, enriching farming and horticulture.", lo: 16, marks: 3 },
+    { q: "Expand the proverb in 5–6 sentences: 'Prevention is better than cure.'", a: "Taking timely precautions stops problems before they cause damage. Simple habits like cleanliness, balanced food, and safety checks prevent illness and loss far more easily than treating severe problems later.", lo: 41, marks: 3 },
+    { q: "What is personified in the last stanza of 'The Axe in the Wood', and what do we learn about trees?", a: "The centuries-old tree is portrayed with human-like endurance as the sharp axe strikes deep and yellow chips spin into the air, teaching us to cherish trees as vital life-givers.", lo: 31, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Change into passive voice: (a) The dog chased the ball. (b) She baked the cake. (c) Graham Bell invented the telephone. (d) The teacher announced the result.", a: "(a) The ball was chased by the dog. (b) The cake was baked by her. (c) The telephone was invented by Alexander Graham Bell. (d) The result has been announced by the teacher.", lo: 36, marks: 4 },
+    { q: "Read 'The Lost Mobile Phone' (Riya lost phone on bus; college student Arjun charged it, called emergency contact, returned it without reward): (a) Where lost? (b) Who found it? (c) How contacted? (d) Lesson learned?", a: "(a) On a crowded bus. (b) A college student named Arjun. (c) By calling the emergency contact. (d) Honesty and kindness still thrive.", lo: 53, marks: 4 },
+    { q: "Write a letter to a friend describing a memorable school trip (places visited, activities, and feelings).", a: "Write an informal letter sharing highlights of the trip—places visited, learning, games/photos with classmates—and invite or greet your friend warmly.", lo: 16, marks: 4 },
+    { q: "Design a poster/slogan set on 'Save Trees, Save Life' and complete the story starter: 'It was a rainy evening. As I was returning home, I noticed a small box lying near a tree...'", a: "Slogan: 'Plant Trees, Protect Life—Every Leaf Counts.' Story: Opening the box revealed a lost wallet and ID; returning it to its grateful owner brought genuine joy.", lo: 20, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Compare Luther Burbank's traditional plant-breeding methods with modern plant science, and what lessons do we draw from his setbacks?", a: "Burbank relied on observation, selection, and grafting over time, whereas modern science uses biotechnology and genetic tools. Though critics questioned his record-keeping and funding setbacks occurred, his persistence and love for nature inspire lifelong learning.", lo: 28, marks: 5 },
+    { q: "Conduct a short 4-part interview Q&A with Luther Burbank and write a review comment on the lesson 'Luther Burbank'.", a: "Q: What inspired your work? A: Nature and observation. Q: What is your key advice? A: Stay curious and patient. Review: The lesson is engaging, well-structured, and highlights how dedicated work advances agriculture.", lo: 7, marks: 5 }
+  ]
+},
+
+/* ---------- SUPPLEMENTARY READING 1: THE STORY OF DHARMAVYADHA ---------- */
+sr1: {
+  code: "Supp. 1",
+  category: "Supplementary",
+  name: "Supplementary Reading 1 – The Story of Dharmavyadha",
+  los: [1, 2, 3, 4, 26, 29, 40],
+  MCQ: [
+    { q: "Why did Kaushika leave his home and parents initially?", options: ["To master Vedic lore in the forest", "To become a merchant", "To travel abroad", "To join the army"], a: "To master Vedic lore in the forest", lo: 1 },
+    { q: "What made Kaushika angry while studying under a tree in the forest?", options: ["A storm", "The twittering/chirping of a crane above", "Wild elephants", "Hunger"], a: "The twittering/chirping of a crane above", lo: 2 },
+    { q: "Why did the housewife in the town delay giving alms to Kaushika?", options: ["She was asleep", "She was attending to her husband who had just returned", "She had no food", "She forgot"], a: "She was attending to her husband who had just returned", lo: 3 },
+    { q: "Where did the pious housewife send Kaushika to learn the deeper meaning of Dharma?", options: ["Ayodhya", "Mithila", "Kashi", "Ujjain"], a: "Mithila", lo: 2 },
+    { q: "What was Dharmavyadha's occupation in Mithila?", options: ["Priest", "Scholar", "Butcher / meat-seller", "Soldier"], a: "Butcher / meat-seller", lo: 4 },
+    { q: "Who narrated this story to Yudhishthira to teach him about Dharma?", options: ["Sage Markandeya", "Vyasa", "Narada", "Valmiki"], a: "Sage Markandeya", lo: 2 },
+    { q: "How did Kaushika feel when the housewife said she was not a crane to be burned by his glare?", options: ["Amazed and humbled", "Indifferent", "Sleepy", "Proud"], a: "Amazed and humbled", lo: 4 },
+    { q: "What was Kaushika's main transformation after meeting Dharmavyadha?", options: ["He served his parents and did his duty sincerely", "He stopped speaking", "He left the country", "He became a king"], a: "He served his parents and did his duty sincerely", lo: 26 },
+    { q: "According to Dharmavyadha, which of these is essential to Dharma?", options: ["Truthfulness and serving parents", "Boasting about learning", "Neglecting elders", "Anger"], a: "Truthfulness and serving parents", lo: 40 },
+    { q: "Why was Kaushika surprised when Dharmavyadha greeted him?", options: ["Dharmavyadha knew about the housewife and his past", "Dharmavyadha was a king", "Dharmavyadha could fly", "Dharmavyadha lived in a palace"], a: "Dharmavyadha knew about the housewife and his past", lo: 4 },
+    { q: "What does Sage Markandeya's message to Yudhishthira emphasize?", options: ["Enlightened wisdom can exist in any walk of life", "Only wealth brings wisdom", "Anger solves problems", "Duty is optional"], a: "Enlightened wisdom can exist in any walk of life", lo: 2 },
+    { q: "How can we apply Dharmavyadha's teachings in daily life?", options: ["By doing our duty with honesty and caring for parents", "By ignoring responsibilities", "By boasting", "By being impatient"], a: "By doing our duty with honesty and caring for parents", lo: 29 }
+  ],
+  FILL: [
+    { q: "Kaushika left his home and parents to study ______ lore in the forest.", a: "Vedic", lo: 1 },
+    { q: "The housewife delayed giving alms because she was serving her ______.", a: "husband", lo: 3 },
+    { q: "The housewife directed Kaushika to go to the city of ______.", a: "Mithila", lo: 2 },
+    { q: "Dharmavyadha taught Kaushika the true principles of ______.", a: "Dharma", lo: 26 },
+    { q: "After returning home, Kaushika devoted himself to serving his ______.", a: "parents", lo: 26 },
+    { q: "Sage ______ told the story of Dharmavyadha to Yudhishthira.", a: "Markandeya", lo: 2 },
+    { q: "Dharmavyadha remained calm and did not boast despite his ______.", a: "wisdom / duty", lo: 40 },
+    { q: "True Dharma lies in performing one's ______ with sincerity and compassion.", a: "duty", lo: 29 },
+    { q: "The housewife knew of Kaushika's anger toward the ______ in the forest.", a: "crane", lo: 4 },
+    { q: "Humility and respect for ______ are central lessons of the story.", a: "parents / elders", lo: 29 }
+  ],
+  SHORT: [
+    { q: "Why did Kaushika forsake his home and parents?", a: "Kaushika was eager to master Vedic knowledge and surpass others in learning, so he left his home and parents to study in the forest.", lo: 1, marks: 2 },
+    { q: "Give the reason for Kaushika's anger with the bird.", a: "While Kaushika was meditating and studying the Vedas under a tree, the continuous chirping of a crane disturbed him and provoked his anger.", lo: 2, marks: 2 },
+    { q: "What made the housewife delay in giving alms to Kaushika?", a: "The housewife was attending to her husband who had just come home, which caused the delay in offering alms.", lo: 3, marks: 2 },
+    { q: "Why did the woman send Kaushika to the city of Mithila?", a: "She sent him to Dharmavyadha in Mithila so he could learn the deeper practical meaning of Dharma beyond bookish learning.", lo: 2, marks: 2 },
+    { q: "Why was Kaushika surprised when he met Dharmavyadha?", a: "Kaushika was surprised that a meat-seller in Mithila possessed such profound moral wisdom and already knew why the housewife had sent him.", lo: 4, marks: 2 },
+    { q: "What was Sage Markandeya's message to Yudhishthira at the end of the story?", a: "Markandeya explained that wise, enlightened souls exist in all walks of life and can guide even learned scholars in true Dharma.", lo: 2, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "How did Kaushika feel at the words of Dharmavyadha, and why did he feel so?", a: "Kaushika felt humbled and astonished because Dharmavyadha spoke with calm wisdom about duty, truthfulness, and caring for parents, revealing what Kaushika's pride had overlooked.", lo: 26, marks: 3 },
+    { q: "What transformations occurred in Kaushika after his visit to Dharmavyadha?", a: "Kaushika shed his anger and pride, returned to care for his parents, and taught Vedic knowledge with humility and sincerity.", lo: 26, marks: 3 },
+    { q: "List out the key essentials of Dharma according to Dharmavyadha.", a: "Doing one's duty faithfully, speaking truth, practising patience and compassion, staying balanced in joy and sorrow, avoiding boasting, and serving parents and teachers.", lo: 40, marks: 3 },
+    { q: "How did Kaushika react when the housewife pointed out his anger toward the bird?", a: "He was stunned to realize she knew of the forest incident without being there, showing him that inner self-control matters more than outward learning.", lo: 4, marks: 3 }
+  ],
+  APPLY: [
+    { q: "How can we apply the teachings of Dharmavyadha in our daily student life?", a: "We can apply them by fulfilling our studies and responsibilities honestly, respecting parents and teachers, controlling anger, and helping others without pride.", lo: 29, marks: 4 },
+    { q: "What can we learn from the story of Dharmavyadha about respect and humility?", a: "Learning alone is incomplete without humility and kindness; genuine character is shown by how we treat family, elders, and everyone around us.", lo: 3, marks: 4 },
+    { q: "Which part of 'The Story of Dharmavyadha' did you like the most, and why?", a: "The encounter in Mithila is inspiring because it shows that true wisdom is lived through daily duty, patience, and devotion to parents rather than status.", lo: 3, marks: 4 },
+    { q: "How does the housewife's example complement Dharmavyadha's teaching in the story?", a: "Both show that everyday devotion to family and calm self-control reflect deep inner discipline and true Dharma.", lo: 26, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Evaluate the contrast between Kaushika's initial pride in learning and Dharmavyadha's lived wisdom.", a: "Kaushika initially pursued knowledge with anger and detachment from family duty, whereas Dharmavyadha demonstrated that true Dharma unites truthfulness, compassion, humility, and care for parents in everyday life.", lo: 26, marks: 5 },
+    { q: "Why does the story of Dharmavyadha challenge social prejudice regarding professions and status?", a: "By showing a humble meat-seller embodying noble ethics and guiding a Vedic scholar, the narrative teaches that moral integrity and wisdom belong to character, not occupation or status.", lo: 29, marks: 5 }
+  ]
+},
+
+/* ---------- SUPPLEMENTARY READING 2: THE EARTHQUAKE ---------- */
+sr2: {
+  code: "Supp. 2",
+  category: "Supplementary",
+  name: "Supplementary Reading 2 – The Earthquake",
+  los: [1, 2, 26, 27, 28, 29],
+  MCQ: [
+    { q: "What strange fear suddenly struck the hare?", options: ["Fear of a hunter", "Fear that the earth was falling to pieces", "Fear of a flood", "Fear of darkness"], a: "Fear that the earth was falling to pieces", lo: 26 },
+    { q: "What sound made the hare believe the earth was crashing down?", options: ["Thunder", "A ripe bel fruit falling onto a palm shrub", "Roaring river", "Strong wind"], a: "A ripe bel fruit falling onto a palm shrub", lo: 27 },
+    { q: "Why did so many animals join the stampede?", options: ["They saw an earthquake", "They ran in panic without checking the truth", "The lion ordered them", "A fire broke out"], a: "They ran in panic without checking the truth", lo: 28 },
+    { q: "Who acted sensibly and checked the real cause of the noise?", options: ["The hare", "The deer", "The lion", "The monkey"], a: "The lion", lo: 28 },
+    { q: "According to the lion, what had actually caused the crash?", options: ["A bel fruit falling on a palm shrub", "A volcano", "A landslide", "A falling tree"], a: "A bel fruit falling on a palm shrub", lo: 29 },
+    { q: "What did the lion command the animals at the end?", options: ["Leave the forest forever", "Have no fear—there was no earthquake—and return peacefully", "Fight the storm", "Stay in caves"], a: "Have no fear—there was no earthquake—and return peacefully", lo: 1 },
+    { q: "How did the lion remove the animals' fear of an earthquake?", options: ["By investigating and proving a bel fruit caused the sound", "By shouting", "By running away", "By hiding"], a: "By investigating and proving a bel fruit caused the sound", lo: 2 },
+    { q: "Which proverb/idea does the story illustrate about crowds?", options: ["The mob cannot think", "Haste makes waste", "Time and tide wait for none", "Honesty is the best policy"], a: "The mob cannot think", lo: 1 },
+    { q: "How did fear spread through the forest?", options: ["Animals ran and repeated the story without verifying", "A bird sang a warning", "The river flooded", "Smoke spread"], a: "Animals ran and repeated the story without verifying", lo: 26 },
+    { q: "What did the other animals do when they heard the hare's story?", options: ["They checked the spot", "They panicked and joined the stampede", "They asked the lion first", "They stayed calm"], a: "They panicked and joined the stampede", lo: 26 },
+    { q: "Why should we verify information before believing it?", options: ["False news causes unnecessary panic and harm", "It wastes time", "It makes stories boring", "It is difficult"], a: "False news causes unnecessary panic and harm", lo: 27 },
+    { q: "Why does the lion deserve to be king of the forest in this story?", options: ["He stays calm, verifies facts, and leads wisely", "He is the loudest", "He runs fastest", "He eats the most"], a: "He stays calm, verifies facts, and leads wisely", lo: 28 }
+  ],
+  FILL: [
+    { q: "A strange fear struck the ______ while he was gathering food.", a: "hare", lo: 26 },
+    { q: "A heavy ______ fruit fell onto a palm shrub, making a loud crash.", a: "bel", lo: 27 },
+    { q: "Thousands of animals joined the ______ without checking what happened.", a: "stampede", lo: 28 },
+    { q: "The ______ questioned the panic and checked the actual spot.", a: "lion", lo: 28 },
+    { q: "There was neither an ______ nor any disaster in the forest.", a: "earthquake", lo: 1 },
+    { q: "The story shows that ______ panic can spread without reason.", a: "mob", lo: 1 },
+    { q: "We should always ______ facts before believing or sharing them.", a: "verify", lo: 27 },
+    { q: "Sensible leadership helps calm ______ and restore order.", a: "fear", lo: 2 },
+    { q: "The hare ran wildly without looking ______.", a: "behind", lo: 1 },
+    { q: "Calm reasoning protects everyone from ______.", a: "false alarm / panic", lo: 29 }
+  ],
+  SHORT: [
+    { q: "When did the strange fear strike the hare, and what was that fear?", a: "While bringing food to his shelter, the hare suddenly feared that the earth was falling to pieces around him.", lo: 26, marks: 2 },
+    { q: "What made the hare sure that the earth was falling apart?", a: "Just as he imagined the earth breaking, a ripe bel fruit crashed onto a palm shrub, convincing him the ground was collapsing.", lo: 27, marks: 2 },
+    { q: "Why did all the animals join in the stampede?", a: "Seeing others flee and hearing the hare's alarm, many animals panicked and ran together without pausing to verify the cause.", lo: 28, marks: 2 },
+    { q: "How do you say that the lion was the sensible one among all the animals?", a: "Instead of joining the panic, the lion listened carefully, suspected a misunderstood sound, and checked the spot to find the truth.", lo: 28, marks: 2 },
+    { q: "What was the lion's final command to the animals?", a: "He reassured them that there was no earthquake and told them to return to their homes and live peacefully as before.", lo: 1, marks: 2 },
+    { q: "Why should we verify information before believing it?", a: "Unverified rumours create fear, confusion, and harm; checking facts keeps us calm and prevents false alarms.", lo: 27, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "How did the lion remove the fear of earthquakes from the minds of the animals?", a: "The lion traced the story back to the hare, inspected the place, showed that a fallen bel fruit caused the noise, and proved there was no earthquake.", lo: 2, marks: 3 },
+    { q: "How does 'The Earthquake' illustrate the saying 'The mob cannot think'?", a: "The hare misread a falling fruit as an earthquake and ran blindly; herds of animals followed in panic without questioning, showing how unthinking crowds act on rumour.", lo: 1, marks: 3 },
+    { q: "How did fear spread among the animals, and what did they do on hearing the hare?", a: "One frightened animal ran past another, spreading panic like wildfire; the animals fled wildly without checking whether any real danger existed.", lo: 26, marks: 3 },
+    { q: "What message do you learn from 'The Earthquake'?", a: "Stay calm in sudden situations, verify facts rather than spreading rumours, and use reason instead of following the crowd blindly.", lo: 29, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Why does the lion in the story deserve to be the king of the forest?", a: "True leadership requires courage, clear thinking, and calm investigation rather than brute strength alone—qualities the lion showed when guiding the panicked animals.", lo: 28, marks: 4 },
+    { q: "How can students avoid 'mob panic' and rumours in school or online today?", a: "By pausing before reacting, checking reliable sources/teachers, and not forwarding unverified messages that cause worry.", lo: 27, marks: 4 },
+    { q: "Trace the chain reaction from the falling bel fruit to the animals' stampede.", a: "Bel fruit hits palm shrub → startled hare imagines earth breaking → hare runs → other animals join stampede → lion investigates and calms everyone.", lo: 26, marks: 4 },
+    { q: "What advice would you give the hare after the incident?", a: "Observe carefully before jumping to conclusions and share calm, accurate information rather than spreading fear.", lo: 29, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Critically analyze how perception, fear, and leadership interact in 'The Earthquake'.", a: "Fear distorts ordinary sounds into perceived disasters, and unverified panic multiplies across a group. Calm, evidence-based leadership breaks the cycle by finding the real cause.", lo: 28, marks: 5 },
+    { q: "How does 'The Earthquake' serve as a timeless lesson on media literacy and critical thinking?", a: "Just as the animals reacted to an unverified alarm, people today can be misled by sensational rumours unless they think critically and verify facts first.", lo: 27, marks: 5 }
+  ]
+},
+
+/* ---------- SUPPLEMENTARY READING 3: LAL BAHADUR SHASTRI ---------- */
+sr3: {
+  code: "Supp. 3",
+  category: "Supplementary",
+  name: "Supplementary Reading 3 – Lal Bahadur Shastri",
+  los: [3, 16, 25, 26, 29],
+  MCQ: [
+    { q: "Why is October 2nd special in Indian history?", options: ["Birthdays of Mahatma Gandhi and Lal Bahadur Shastri", "Independence Day", "Republic Day", "Constitution Day"], a: "Birthdays of Mahatma Gandhi and Lal Bahadur Shastri", lo: 3 },
+    { q: "Where did Lal Bahadur Shastri study for four years and earn the degree 'Shastri'?", options: ["Kashi Vidyapeeth, Varanasi", "Delhi University", "Aligarh College", "Madras College"], a: "Kashi Vidyapeeth, Varanasi", lo: 3 },
+    { q: "What hardship did young Lal Bahadur face during his student days?", options: ["He walked miles and had very modest means", "He lived in a palace", "He had a private car", "He studied abroad"], a: "He walked miles and had very modest means", lo: 29 },
+    { q: "Which high offices did Lal Bahadur Shastri hold in public life?", options: ["Minister in UP, Union Railway/Home Minister, and Prime Minister", "Chief Justice", "Governor of RBI", "Army Chief"], a: "Minister in UP, Union Railway/Home Minister, and Prime Minister", lo: 3 },
+    { q: "Why did Shastri return/refuse to stay on when his parole purpose ended?", options: ["He upheld strict moral integrity and duty", "He disliked his family", "He was ordered by police", "He went abroad"], a: "He upheld strict moral integrity and duty", lo: 29 },
+    { q: "Why did Lal Bahadur Shastri resign as Railway Minister?", options: ["He accepted moral responsibility after the Ariyalur train accident", "He joined business", "He retired due to age", "He went on tour"], a: "He accepted moral responsibility after the Ariyalur train accident", lo: 3 },
+    { q: "How did Shastri respond to Pakistan's attack in 1965?", options: ["He stood firm and declared 'Force will be met with Force'", "He surrendered", "He closed parliament", "He left office"], a: "He stood firm and declared 'Force will be met with Force'", lo: 3 },
+    { q: "How did young Shastri show kindness to an old mango seller in the market?", options: ["He paid fairly instead of taking advantage of the seller's plight", "He took mangoes for free", "He argued over price", "He ignored him"], a: "He paid fairly instead of taking advantage of the seller's plight", lo: 29 },
+    { q: "How did Shastri live even while serving as Prime Minister?", options: ["With great simplicity and humility", "With royal luxury", "In isolation", "With excessive wealth"], a: "With great simplicity and humility", lo: 29 },
+    { q: "What was Shastri's attitude toward power and public service?", options: ["Selfless service and high moral responsibility", "Personal gain", "Pride in status", "Avoiding responsibility"], a: "Selfless service and high moral responsibility", lo: 26 },
+    { q: "What lesson does Shastri's life teach students?", options: ["Simplicity, honesty, courage, and dedication to duty", "Seeking shortcuts", "Avoiding hard work", "Focusing only on wealth"], a: "Simplicity, honesty, courage, and dedication to duty", lo: 29 },
+    { q: "How can students research Shastri's life responsibly using digital tools?", options: ["Use reliable sources and acknowledge references", "Copy unverified claims", "Ignore sources", "Plagiarize"], a: "Use reliable sources and acknowledge references", lo: 25 }
+  ],
+  FILL: [
+    { q: "Lal Bahadur Shastri was born on October 2nd, ______.", a: "1904", lo: 3 },
+    { q: "He studied at Kashi Vidyapeeth in ______ and earned the title 'Shastri'.", a: "Varanasi", lo: 3 },
+    { q: "He resigned as Railway Minister after the ______ railway accident on moral grounds.", a: "Ariyalur", lo: 3 },
+    { q: "During the 1965 conflict, he gave firm leadership and backed the armed forces with ______.", a: "resolve / courage", lo: 3 },
+    { q: "Even in high office, Shastri remained known for his ______ and honesty.", a: "simplicity", lo: 29 },
+    { q: "Paying a fair price to the old fruit vendor showed his ______.", a: "kindness / fairness", lo: 29 },
+    { q: "Accepting moral responsibility for a tragedy reflects strong ______.", a: "integrity / character", lo: 26 },
+    { q: "Shastri served India as its second ______.", a: "Prime Minister", lo: 3 },
+    { q: "Overcoming early hardships taught him empathy for ordinary ______.", a: "people", lo: 29 },
+    { q: "When using digital resources for a project, we must always ______ our sources.", a: "acknowledge / cite", lo: 25 }
+  ],
+  SHORT: [
+    { q: "Why is October 2nd a special day in the history of India?", a: "October 2nd is special because both Mahatma Gandhi (1869) and Lal Bahadur Shastri (1904), two great leaders of India, were born on this day.", lo: 3, marks: 2 },
+    { q: "Give a brief account of Lal Bahadur Shastri's education.", a: "Despite financial hardships, he studied earnestly and completed four years at Kashi Vidyapeeth in Varanasi, earning the degree of 'Shastri'.", lo: 3, marks: 2 },
+    { q: "How can you say that Lal Bahadur faced hardship in his early days?", a: "Growing up in humble circumstances, he walked long distances to school with very little money and faced poverty with perseverance.", lo: 29, marks: 2 },
+    { q: "Name two administrative/political positions Lal Bahadur Shastri held.", a: "He served as a minister in Uttar Pradesh and later as Union Railway Minister, Home Minister, and Prime Minister of India.", lo: 3, marks: 2 },
+    { q: "What quality of Lal Bahadur Shastri is seen during his parole?", a: "He honoured his parole strictly and put duty and integrity above personal comfort.", lo: 29, marks: 2 },
+    { q: "When and why did Lal Bahadur Shastri resign as Railway Minister?", a: "He resigned after the Ariyalur train accident because he accepted moral responsibility as head of the ministry.", lo: 3, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "How did Shastri respond to Pakistan's attack, and how can you say he was kind-hearted?", a: "He stood resolute and supported decisive defence when attacked; in his youth, he paid a fair price to an elderly mango seller so the old man would not suffer a loss.", lo: 29, marks: 3 },
+    { q: "Describe Lal Bahadur Shastri as a strong and firm administrator.", a: "He combined gentle manners with firm resolve, taking bold decisions for national security and public welfare while maintaining high ethical standards.", lo: 26, marks: 3 },
+    { q: "Justify: 'Though Lal Bahadur Shastri was Prime Minister, he lived a simple life.'", a: "He lived modestly without extravagant display, cared deeply for ordinary citizens and farmers, and treated public office as service rather than privilege.", lo: 29, marks: 3 },
+    { q: "Write a short paragraph on Lal Bahadur Shastri's sincerity and honesty.", a: "Shastri's life stood for sincerity, truthfulness, and selfless service. Whether as a student, minister, or Prime Minister, he never misused authority and always placed public good first.", lo: 16, marks: 3 }
+  ],
+  APPLY: [
+    { q: "Write a short paragraph on Lal Bahadur Shastri's kindness using his market incident.", a: "When an elderly vendor sold mangoes cheaply at dusk, young Lal Bahadur paid fairly instead of taking advantage, showing compassion and respect for hard-working elders.", lo: 16, marks: 4 },
+    { q: "How can you prepare a 5–6 slide digital presentation on Lal Bahadur Shastri responsibly?", a: "Gather facts from credible books/portals, organize slides on early life, freedom struggle, premiership, and values, and list all sources at the end.", lo: 25, marks: 4 },
+    { q: "What does Shastri's resignation over the Ariyalur accident teach leaders today?", a: "It teaches accountability—owning responsibility when things go wrong builds public trust and moral courage.", lo: 26, marks: 4 },
+    { q: "How can students practise Shastri's simplicity in school life?", a: "By avoiding waste, living modestly, speaking truthfully, and helping classmates in need.", lo: 29, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Analyze how humility and firm resolve coexisted in Lal Bahadur Shastri's leadership.", a: "Shastri was soft-spoken and simple in personal habits yet firm and decisive in national crises, proving that true strength in leadership comes from moral conviction rather than arrogance.", lo: 29, marks: 5 },
+    { q: "Why is Lal Bahadur Shastri's legacy especially relevant for young citizens striving for public service?", a: "His example shows that integrity, empathy for the poor, and accountability give lasting dignity to leadership beyond titles or power.", lo: 26, marks: 5 }
+  ]
+},
+
+/* ---------- SUPPLEMENTARY READING 4: THE FIRST WOMAN IN SPACE ---------- */
+sr4: {
+  code: "Supp. 4",
+  category: "Supplementary",
+  name: "Supplementary Reading 4 – The First Woman in Space",
+  los: [3, 6, 8, 10, 24, 26, 29, 53, 55],
+  MCQ: [
+    { q: "Why is June 16, 1963 memorable in world history?", options: ["Valentina Tereshkova became the first woman in space aboard Vostok 6", "First moon landing", "First satellite launched", "First flight invented"], a: "Valentina Tereshkova became the first woman in space aboard Vostok 6", lo: 3 },
+    { q: "How did young Valentina help support her mother and family?", options: ["She worked in a factory/mill while studying and training", "She travelled abroad", "She owned a farm", "She taught at a university"], a: "She worked in a factory/mill while studying and training", lo: 3 },
+    { q: "Whose historic spaceflight inspired Valentina's dream of flying?", options: ["Yuri Gagarin", "Neil Armstrong", "Rakesh Sharma", "Buzz Aldrin"], a: "Yuri Gagarin", lo: 29 },
+    { q: "What inspiring thought did Valentina express upon returning safely to Earth?", options: ["Being a guest is nice, but it is always better at home", "Space is better than Earth", "She never wanted to return", "Flying is easy"], a: "Being a guest is nice, but it is always better at home", lo: 29 },
+    { q: "Besides flying and parachuting, what were Valentina's interests?", options: ["Reading, literature, music, and a warm family life", "Deep-sea diving only", "Racing cars", "Mountaineering only"], a: "Reading, literature, music, and a warm family life", lo: 3 },
+    { q: "Why was Valentina's early schooling interrupted?", options: ["Her father was lost in WWII and the family faced hardship", "She lived on an island", "She had no interest in books", "Schools were closed permanently"], a: "Her father was lost in WWII and the family faced hardship", lo: 3 },
+    { q: "What special physical skill did Valentina train in before space selection?", options: ["Parachute jumping", "Scuba diving", "Ice skating", "Gymnastics only"], a: "Parachute jumping", lo: 3 },
+    { q: "Which qualities stand out in Valentina Tereshkova's life?", options: ["Courage, determination, hard work, and humility", "Fearfulness", "Carelessness", "Selfishness"], a: "Courage, determination, hard work, and humility", lo: 26 },
+    { q: "Why is Valentina an inspiration to young people worldwide?", options: ["She overcame hardship through grit to achieve a historic first", "She had an easy life", "She avoided training", "She gave up early"], a: "She overcame hardship through grit to achieve a historic first", lo: 29 },
+    { q: "When organizing an interview report, what is a good structure?", options: ["Clear headings like childhood, training, achievements, and message", "Random notes without order", "Copying without reading", "Skipping facts"], a: "Clear headings like childhood, training, achievements, and message", lo: 8 },
+    { q: "Why is acknowledging sources important in a research report?", options: ["It gives credit, ensures accuracy, and shows academic honesty", "It lengthens the page count only", "It is optional", "It hides information"], a: "It gives credit, ensures accuracy, and shows academic honesty", lo: 55 },
+    { q: "What attitude did Valentina show during her demanding cosmonaut training?", options: ["Earnestness, discipline, and perseverance", "Reluctance", " impatience", "Indifference"], a: "Earnestness, discipline, and perseverance", lo: 3 }
+  ],
+  FILL: [
+    { q: "Valentina Tereshkova flew into space on June 16, ______ aboard Vostok 6.", a: "1963", lo: 3 },
+    { q: "She practised ______ jumping at the local aero club before joining cosmonaut training.", a: "parachute", lo: 3 },
+    { q: "Yuri Gagarin's flight sparked her dream of sailing as if on a ______ carpet.", a: "magic", lo: 29 },
+    { q: "After landing, she remarked that it is always better at ______.", a: "home", lo: 29 },
+    { q: "Loss of her father in World War II brought ______ to her childhood family.", a: "hardship / poverty", lo: 3 },
+    { q: "She loved reading, ______, and literature alongside her space career.", a: "music", lo: 3 },
+    { q: "Her journey shows that determination can overcome ______.", a: "difficulties / hardship", lo: 29 },
+    { q: "A well-structured report groups information under clear ______.", a: "headings", lo: 8 },
+    { q: "Citing multiple reliable sources strengthens ______ and credibility.", a: "accuracy / reliability", lo: 55 },
+    { q: "Courage and ______ defined Valentina's historic spaceflight.", a: "perseverance / dedication", lo: 26 }
+  ],
+  SHORT: [
+    { q: "Why is June 16, 1963 a memorable day in world history?", a: "On June 16, 1963, Valentina Tereshkova became the first woman to travel into space aboard Vostok 6 and orbit the Earth.", lo: 3, marks: 2 },
+    { q: "How did Valentina support her mother in earning a livelihood?", a: "She worked in a textile mill/tyre factory to help support her mother while continuing her studies and parachute training.", lo: 3, marks: 2 },
+    { q: "What inspired Valentina's dream of flight, and how did she pursue it?", a: "Inspired by space exploration and Yuri Gagarin's flight, she trained in parachuting, applied to the space program, and worked earnestly to qualify.", lo: 29, marks: 2 },
+    { q: "Quote or state the inspiring thought Valentina shared after her spaceflight.", a: "She shared that while travel and adventure are wonderful, it is always good to be back home.", lo: 29, marks: 2 },
+    { q: "What were Valentina's hobbies and personal interests apart from flying?", a: "She enjoyed reading, literature, and music, and valued a warm, simple family life.", lo: 3, marks: 2 },
+    { q: "Why could Valentina Tereshkova not have smooth, continuous schooling?", a: "After losing her father in World War II, family financial hardships required her to work and study alongside her responsibilities.", lo: 3, marks: 2 }
+  ],
+  SOLVE: [
+    { q: "How did Tereshkova prepare to fly into outer space, and what made her space broadcast memorable?", a: "She honed her courage through parachute jumping and completed rigorous cosmonaut training; speaking from orbit to millions on Earth was a thrilling historic milestone.", lo: 3, marks: 3 },
+    { q: "What qualities do you recognize in Valentina Tereshkova, and what can youngsters learn from her?", a: "She showed bravery, grit, modesty, and hard work; young people learn not to give up when facing hardship and to prepare diligently for big goals.", lo: 26, marks: 3 },
+    { q: "How can you prove that Valentina Tereshkova was a brave woman?", a: "Despite humble beginnings and demanding physical and space training, she stepped into an uncharted frontier as the first woman in space.", lo: 29, marks: 3 },
+    { q: "Organize an interview report on Valentina Tereshkova under five headings: Personal details, Childhood, Training, Achievements, Message to students.", a: "1. Personal details: First woman cosmonaut, flew Vostok 6 in 1963. 2. Childhood: Humble family, worked to support mother. 3. Training: Parachuting & rigorous space training. 4. Achievements: Historic spaceflight. 5. Message: Dream big, work hard, stay courageous.", lo: 8, marks: 3 }
+  ],
+  APPLY: [
+    { q: "If you could interview Valentina Tereshkova, what three questions would you ask her, and why?", a: "1. How did you overcome fear during your first launch? 2. How did parachute training help you? 3. What advice do you have for young girls? (Shows curiosity and purpose).", lo: 6, marks: 4 },
+    { q: "Outline a two-minute talk on 'Valentina Tereshkova – An Inspiration to the World'.", a: "Introduce her historic 1963 flight, highlight her determination despite early hardships, mention her love for reading/family, and conclude with her message of courage.", lo: 24, marks: 4 },
+    { q: "Plan a digital poster/presentation titled 'The First Woman in Space' and explain how to acknowledge sources.", a: "Include key milestones, Vostok 6 details, and inspiring quotes, and list all books/websites referred to at the end to respect intellectual honesty.", lo: 55, marks: 4 },
+    { q: "Why is consulting at least three reliable sources and acknowledging them important in a student report?", a: "Multiple sources cross-check facts for accuracy, and acknowledging them gives proper credit and prevents plagiarism.", lo: 55, marks: 4 }
+  ],
+  HOTS: [
+    { q: "Why is Valentina Tereshkova considered an enduring inspiration to women and young people around the world?", a: "She proved that background limitations need not limit ambition—combining courage, discipline, and humility allowed her to break barriers in space exploration.", lo: 29, marks: 5 },
+    { q: "How does Valentina's balance of adventurous courage with love for reading, music, and family enrich her legacy?", a: "It shows that bold achievement and gentle human values—curiosity, culture, and care for loved ones—strengthen one another in a well-rounded life.", lo: 26, marks: 5 }
+  ]
+}
+
+};
+
+/* ============================================================
+   2. EXACT BLUEPRINT DEFINITIONS (10, 20, 30, 40, 50 Marks)
+   ============================================================ */
+const BLUEPRINT = {
+  // 3×1 + 2×1 + 1×2 + 1×3 = 3 + 2 + 2 + 3 = 10 Marks
+  10: { MCQ:3, FILL:2, SHORT:1, SOLVE:1, APPLY:0, HOTS:0, time:30 },
+  // 4×1 + 2×1 + 2×2 + 2×3 + 1×4 = 4 + 2 + 4 + 6 + 4 = 20 Marks
+  20: { MCQ:4, FILL:2, SHORT:2, SOLVE:2, APPLY:1, HOTS:0, time:45 },
+  // 5×1 + 4×1 + 3×2 + 2×3 + 1×4 + 1×5 = 5 + 4 + 6 + 6 + 4 + 5 = 30 Marks
+  30: { MCQ:5, FILL:4, SHORT:3, SOLVE:2, APPLY:1, HOTS:1, time:60 },
+  // 9×1 + 4×1 + 4×2 + 2×3 + 2×4 + 1×5 = 9 + 4 + 8 + 6 + 8 + 5 = 40 Marks
+  40: { MCQ:9, FILL:4, SHORT:4, SOLVE:2, APPLY:2, HOTS:1, time:75 },
+  // 10×1 + 6×1 + 4×2 + 3×3 + 3×4 + 1×5 = 10 + 6 + 8 + 9 + 12 + 5 = 50 Marks
+  50: { MCQ:10, FILL:6, SHORT:4, SOLVE:3, APPLY:3, HOTS:1, time:90 }
+};
+
+const MARKS_PER_TYPE = {
+  MCQ: 1,
+  FILL: 1,
+  SHORT: 2,
+  SOLVE: 3,
+  APPLY: 4,
+  HOTS: 5
+};
+
+const SECTION_LABELS = {
+  MCQ:   "Section – A : Multiple Choice Questions (MCQ)",
+  FILL:  "Section – B : Fill in the Blanks / Do as Directed",
+  SHORT: "Section – C : Short Answer Questions (2–3 Sentences)",
+  SOLVE: "Section – D : Medium Answer / Comprehension & Language Tasks",
+  APPLY: "Section – E : Application & Functional Writing Tasks",
+  HOTS:  "Section – F : Higher Order Thinking Skills (HOTS)"
+};
+
+const TYPE_DESCRIPTIONS = {
+  MCQ:   "Multiple Choice Questions (1 Mark each)",
+  FILL:  "Fill in the Blanks / Vocabulary & Grammar (1 Mark each)",
+  SHORT: "Short Answer Questions (2 Marks each)",
+  SOLVE: "Medium Answer / Analysis & Composition (3 Marks each)",
+  APPLY: "Application / Passage, Letter & Real-Life Tasks (4 Marks each)",
+  HOTS:  "Higher Order Thinking Skills (5 Marks each)"
+};
+
+/* ============================================================
+   3. LOCALSTORAGE CUSTOM QUESTION MERGE & MANAGEMENT
+   ============================================================ */
+const STORAGE_KEY = "ghps_bugaditanda_8th_english_sl_lba_custom_v1";
+
+function getCustomQuestions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (err) {
+    console.error("Failed to read custom questions:", err);
+    return [];
+  }
+}
+
+function getMergedUnits() {
+  const merged = JSON.parse(JSON.stringify(BASE_UNITS));
+  const customList = getCustomQuestions();
+  customList.forEach(item => {
+    if (merged[item.unitKey] && merged[item.unitKey][item.type]) {
+      merged[item.unitKey][item.type].push({
+        q: item.q,
+        options: item.options || undefined,
+        a: item.a,
+        lo: item.lo || 3,
+        marks: MARKS_PER_TYPE[item.type],
+        isCustom: true,
+        customId: item.id
+      });
+    }
+  });
+  updateCustomBadgeCount(customList.length);
+  return merged;
+}
+
+function updateCustomBadgeCount(count) {
+  const badge = document.getElementById("customCountBadge");
+  if (!badge) return;
+  if (count > 0) {
+    badge.textContent = `+${count}`;
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
+}
+
+/* ============================================================
+   4. SEEDED RNG & UTILITY FUNCTIONS
+   ============================================================ */
+function mulberry32(a) {
+  return function() {
+    a |= 0;
+    a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function pickN(arr, n, rng) {
+  const copy = [...arr];
+  const out = [];
+  while (out.length < n && copy.length > 0) {
+    const idx = Math.floor(rng() * copy.length);
+    out.push(copy.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
+function showToast(msg, icon = "✅") {
+  const box = document.getElementById("toastBox");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toastIcon").textContent = icon;
+  box.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    box.classList.add("hidden");
+  }, 3000);
+}
+
+function shuffleSeed() {
+  const newSeed = Math.floor(Math.random() * 9999) + 1;
+  document.getElementById("seedInput").value = newSeed;
+  generatePaper();
+  showToast(`New question paper generated (Seed #${newSeed})`, "🔀");
+}
+
+/* ============================================================
+   5. UI INITIALIZATION (Dropdown, Checkboxes, Presets, Marks)
+   ============================================================ */
+function initUI() {
+  document.getElementById("examDate").valueAsDate = new Date();
+  const units = getMergedUnits();
+  const dd = document.getElementById("unitDropdown");
+  const container = document.getElementById("unitCheckboxes");
+  const bankSel = document.getElementById("bankUnitSelect");
+  const addSel = document.getElementById("addUnitSelect");
+
+  dd.innerHTML = "";
+  container.innerHTML = "";
+  bankSel.innerHTML = "";
+  addSel.innerHTML = "";
+
+  Object.keys(units).forEach((key, idx) => {
+    const u = units[key];
+
+    const ddOpt = document.createElement("option");
+    ddOpt.value = key;
+    ddOpt.textContent = `${u.code} – ${u.name}`;
+    dd.appendChild(ddOpt);
+
+    const label = document.createElement("label");
+    label.className = "flex items-start gap-2 p-2 rounded-lg border bg-white hover:bg-indigo-50/70 cursor-pointer transition select-none " +
+      (idx === 0 ? "border-[#1e3a8a] bg-indigo-50/50" : "border-slate-200");
+    label.innerHTML = `
+      <input type="checkbox" name="unitCheck" value="${key}" ${idx === 0 ? "checked" : ""}
+        onchange="onUnitCheckChange(); generatePaper();"
+        class="mt-0.5 w-4 h-4 text-[#1e3a8a] rounded border-slate-300 focus:ring-[#0f766e]">
+      <div class="text-xs leading-snug">
+        <span class="font-bold text-[#1e3a8a]">${u.code}:</span>
+        <span class="text-slate-700 font-medium">${u.name}</span>
+      </div>
+    `;
+    container.appendChild(label);
+
+    const opt1 = document.createElement("option");
+    opt1.value = key;
+    opt1.textContent = `${u.code} – ${u.name}`;
+    bankSel.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = key;
+    opt2.textContent = `${u.code} – ${u.name}`;
+    addSel.appendChild(opt2);
+  });
+
+  updateSelectedCountBadge();
+  updateBlueprintPreview();
+}
+
+function onDropdownUnitChange(unitKey) {
+  const boxes = Array.from(document.querySelectorAll('input[name="unitCheck"]'));
+  boxes.forEach(cb => {
+    cb.checked = (cb.value === unitKey);
+  });
+  onUnitCheckChange();
+  generatePaper();
+}
+
+function onUnitCheckChange() {
+  const boxes = document.querySelectorAll('input[name="unitCheck"]');
+  const checkedKeys = [];
+  boxes.forEach(cb => {
+    const parent = cb.closest("label");
+    if (cb.checked) {
+      checkedKeys.push(cb.value);
+      parent.classList.add("border-[#1e3a8a]", "bg-indigo-50/50");
+      parent.classList.remove("border-slate-200");
+    } else {
+      parent.classList.remove("border-[#1e3a8a]", "bg-indigo-50/50");
+      parent.classList.add("border-slate-200");
+    }
+  });
+  if (checkedKeys.length === 1) {
+    document.getElementById("unitDropdown").value = checkedKeys[0];
+  }
+  updateSelectedCountBadge();
+}
+
+function updateSelectedCountBadge() {
+  const checked = document.querySelectorAll('input[name="unitCheck"]:checked');
+  const badge = document.getElementById("selectedUnitsCount");
+  badge.textContent = `${checked.length} ${checked.length === 1 ? "Unit" : "Units"} Selected`;
+}
+
+function selectUnitPreset(mode) {
+  const main14 = ["u1", "u2", "u3", "u4"];
+  const main58 = ["u5", "u6", "u7", "u8"];
+  const supp14 = ["sr1", "sr2", "sr3", "sr4"];
+  const boxes = Array.from(document.querySelectorAll('input[name="unitCheck"]'));
+
+  boxes.forEach((cb, idx) => {
+    if (mode === "single") cb.checked = (idx === 0);
+    else if (mode === "main14") cb.checked = main14.includes(cb.value);
+    else if (mode === "main58") cb.checked = main58.includes(cb.value);
+    else if (mode === "supp14") cb.checked = supp14.includes(cb.value);
+    else if (mode === "all") cb.checked = true;
+  });
+
+  onUnitCheckChange();
+  generatePaper();
+
+  const msgMap = {
+    single: "Single Unit (Unit 1) selected",
+    main14: "Main Units 1–4 selected",
+    main58: "Main Units 5–8 selected",
+    supp14: "Supplementary Readings 1–4 selected",
+    all: "All 12 Units selected"
+  };
+  showToast(msgMap[mode] || "Selection updated", "📚");
+}
+
+function updateBlueprintPreview() {
+  const marks = parseInt(document.getElementById("marksSelect").value, 10);
+  const bp = BLUEPRINT[marks];
+  const parts = [];
+  let sum = 0;
+  ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach(t => {
+    if (bp[t] > 0) {
+      const m = bp[t] * MARKS_PER_TYPE[t];
+      sum += m;
+      parts.push(`${t}:${bp[t]}(${m})`);
+    }
+  });
+  document.getElementById("bpSummaryText").textContent = `${parts.join(" + ")} = ${sum}M`;
+}
+
+/* ============================================================
+   6. QUESTION PAPER GENERATION (Combined & Batch All 12 Units)
+   ============================================================ */
+function getSelectedUnitKeys() {
+  return Array.from(document.querySelectorAll('input[name="unitCheck"]:checked')).map(c => c.value);
+}
+
+function buildCombinedPool(unitsObj, keys) {
+  const pool = { MCQ:[], FILL:[], SHORT:[], SOLVE:[], APPLY:[], HOTS:[] };
+  keys.forEach(k => {
+    const u = unitsObj[k];
+    if (!u) return;
+    ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach(type => {
+      (u[type] || []).forEach(q => {
+        pool[type].push({ ...q, unitCode: u.code, unitName: u.name });
+      });
+    });
+  });
+  return pool;
+}
+
+function calculateSectionsMarks(sections) {
+  let total = 0;
+  ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach(type => {
+    const qs = sections[type] || [];
+    qs.forEach(q => {
+      total += (q.marks || MARKS_PER_TYPE[type]);
+    });
+  });
+  return total;
+}
+
+function updateMarksStatusBadge(generatedMarks, targetMarks) {
+  const badge = document.getElementById("liveMarksIndicator");
+  if (!badge) return;
+  badge.textContent = `Generated: ${generatedMarks} / Target: ${targetMarks} Marks`;
+  if (generatedMarks === targetMarks) {
+    badge.className = "inline-block bg-teal-100 text-[#0f766e] border border-teal-300 text-[11px] font-bold px-2 py-0.5 rounded-full";
+  } else {
+    badge.className = "inline-block bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full";
+  }
+}
+
+function formatDisplayDate(isoDate) {
+  if (!isoDate) return "____ / ____ / 202__";
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return isoDate;
+  return `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
+
+function generatePaper() {
+  const selectedKeys = getSelectedUnitKeys();
+  if (selectedKeys.length === 0) {
+    showToast("Please select at least one unit or supplementary reading!", "⚠️");
+    return;
+  }
+
+  const unitsObj = getMergedUnits();
+  const school = document.getElementById("schoolName").value.trim() || "ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಬುಗಡಿತಾಂಡಾ (GHPS Bugaditanda)";
+  const teacher = document.getElementById("teacherName").value.trim() || "ವಿಜಯಕುಮಾರ ವಿ. ಉಡಬಾಳ";
+  const examTitle = document.getElementById("examTitle").value.trim() || "Learning Outcomes Based Assessment (LBA)";
+  const academicYear = document.getElementById("academicYear").value.trim() || "2026-27";
+  const targetMarks = parseInt(document.getElementById("marksSelect").value, 10);
+  const dateStr = formatDisplayDate(document.getElementById("examDate").value);
+  const seed = parseInt(document.getElementById("seedInput").value, 10) || 42;
+  const showLO = document.getElementById("toggleLOBadge").checked;
+
+  const bp = BLUEPRINT[targetMarks];
+  const keyHash = selectedKeys.join("").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const rng = mulberry32(seed + keyHash + targetMarks * 31);
+
+  const combinedPool = buildCombinedPool(unitsObj, selectedKeys);
+  const sections = {};
+  ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach(type => {
+    const count = bp[type] || 0;
+    if (count > 0) {
+      sections[type] = pickN(combinedPool[type], Math.min(count, combinedPool[type].length), rng);
+    }
+  });
+
+  const generatedMarks = calculateSectionsMarks(sections);
+  updateMarksStatusBadge(generatedMarks, targetMarks);
+
+  const unitLabel = selectedKeys.length === 1
+    ? `${unitsObj[selectedKeys[0]].code} – ${unitsObj[selectedKeys[0]].name}`
+    : selectedKeys.length === Object.keys(unitsObj).length
+      ? `All 12 Units (Main Units 1–8 & Supplementary 1–4)`
+      : selectedKeys.map(k => `${unitsObj[k].code} (${unitsObj[k].name.split("&")[0].trim()})`).join(", ");
+
+  const meta = {
+    school, teacher, examTitle, academicYear,
+    marks: generatedMarks,
+    time: bp.time,
+    dateStr,
+    unitLabel,
+    showLO,
+    isMulti: selectedKeys.length > 1
+  };
+
+  const html =
+    renderQuestionPaperSheet(meta, sections) +
+    renderAnswerKeySheet(meta, sections) +
+    renderBlueprintSheet(meta, sections);
+
+  const view = document.getElementById("paperView");
+  view.innerHTML = html;
+  view.style.display = "block";
+  applyVisibilityToggles();
+}
+
+function generateAllUnitsBatch() {
+  const unitsObj = getMergedUnits();
+  const school = document.getElementById("schoolName").value.trim() || "ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಬುಗಡಿತಾಂಡಾ (GHPS Bugaditanda)";
+  const teacher = document.getElementById("teacherName").value.trim() || "ವಿಜಯಕುಮಾರ ವಿ. ಉಡಬಾಳ";
+  const examTitle = document.getElementById("examTitle").value.trim() || "Learning Outcomes Based Assessment (LBA)";
+  const academicYear = document.getElementById("academicYear").value.trim() || "2026-27";
+  const targetMarks = parseInt(document.getElementById("marksSelect").value, 10);
+  const dateStr = formatDisplayDate(document.getElementById("examDate").value);
+  const seed = parseInt(document.getElementById("seedInput").value, 10) || 42;
+  const showLO = document.getElementById("toggleLOBadge").checked;
+  const bp = BLUEPRINT[targetMarks];
+
+  let fullHtml = "";
+  const keys = Object.keys(unitsObj);
+  keys.forEach((unitKey, idx) => {
+    const u = unitsObj[unitKey];
+    const rng = mulberry32(seed + idx * 47 + targetMarks);
+    const sections = {};
+    ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach(type => {
+      const count = bp[type] || 0;
+      if (count > 0) {
+        sections[type] = pickN(u[type] || [], Math.min(count, (u[type] || []).length), rng);
+      }
+    });
+
+    const generatedMarks = calculateSectionsMarks(sections);
+    const meta = {
+      school, teacher, examTitle, academicYear,
+      marks: generatedMarks,
+      time: bp.time,
+      dateStr,
+      unitLabel: `${u.code} – ${u.name}`,
+      showLO,
+      isMulti: false
+    };
+
+    fullHtml += renderQuestionPaperSheet(meta, sections);
+    fullHtml += renderAnswerKeySheet(meta, sections);
+  });
+
+  const view = document.getElementById("paperView");
+  view.innerHTML = fullHtml;
+  view.style.display = "block";
+  applyVisibilityToggles();
+  view.scrollIntoView({ behavior: "smooth" });
+  showToast(`Generated individual papers & answer keys for all ${keys.length} units!`, "📚");
+}
+
+/* ============================================================
+   7. RENDERERS: A4 QUESTION PAPER, ANSWER KEY & BLUEPRINT
+   ============================================================ */
+function renderQuestionPaperSheet(meta, sections) {
+  let qNo = 1;
+  let sectionsHtml = "";
+
+  for (const [type, qs] of Object.entries(sections)) {
+    if (!qs || qs.length === 0) continue;
+    const perMark = MARKS_PER_TYPE[type];
+    const secTotal = qs.reduce((acc, item) => acc + (item.marks || perMark), 0);
+
+    sectionsHtml += `
+      <div class="mt-4 mb-2 bg-[#1e3a8a] text-white px-3 py-1.5 rounded flex items-center justify-between">
+        <span contenteditable="true" class="font-bold text-sm">${SECTION_LABELS[type]}</span>
+        <span contenteditable="true" class="font-bold text-xs bg-white/15 px-2 py-0.5 rounded whitespace-nowrap ml-2">${qs.length} × ${perMark} = ${secTotal} M</span>
+      </div>
+      <div class="space-y-2.5 pl-1">
+    `;
+
+    qs.forEach(item => {
+      const mk = item.marks || perMark;
+      const loBadge = meta.showLO
+        ? `<span class="inline-block bg-teal-100 text-[#0f766e] text-[10px] font-bold px-1.5 py-0.5 rounded ml-1.5">LO-${item.lo}</span>`
+        : "";
+      const unitHint = (meta.isMulti && meta.showLO)
+        ? `<span class="inline-block bg-slate-100 text-slate-600 text-[10px] font-medium px-1.5 py-0.5 rounded ml-1">${item.unitCode}</span>`
+        : "";
+
+      sectionsHtml += `
+        <div class="question-item text-sm leading-relaxed text-slate-900 py-1 px-2.5 border-l-[3px] border-[#0f766e] bg-slate-50/70 rounded-r">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1">
+              <span class="font-bold text-[#1e3a8a] mr-1.5">${qNo}.</span>
+              <span contenteditable="true">${item.q}</span>${loBadge}${unitHint}
+            </div>
+            <span contenteditable="true" class="text-xs font-bold text-[#1e3a8a] shrink-0">[${mk} M]</span>
+          </div>
+      `;
+
+      if (item.options && item.options.length === 4) {
+        const letters = ["A", "B", "C", "D"];
+        sectionsHtml += `<div class="mcq-grid text-xs sm:text-[13px] text-slate-800">`;
+        item.options.forEach((opt, i) => {
+          sectionsHtml += `<div><span class="font-semibold text-[#0f766e] mr-1">(${letters[i]})</span><span contenteditable="true">${opt}</span></div>`;
+        });
+        sectionsHtml += `</div>`;
+      }
+
+      sectionsHtml += `</div>`;
+      qNo++;
+    });
+
+    sectionsHtml += `</div>`;
+  }
+
+  return `
+    <section class="a4-sheet" style="border-color: #1e3a8a;">
+      <!-- Top School & Exam Header -->
+      <div class="text-center border-b-2 border-dashed border-[#1e3a8a] pb-2.5 mb-3">
+        <div class="text-[11px] font-semibold text-[#0f766e] tracking-wide uppercase">DSERT Karnataka &amp; DIET Mangaluru • Academic Year: <span contenteditable="true">${meta.academicYear}</span></div>
+        <h2 contenteditable="true" class="text-lg sm:text-xl font-bold text-[#1e3a8a] mt-0.5">${meta.school}</h2>
+        <h3 contenteditable="true" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">Class 8 Second Language English – <span contenteditable="true">${meta.examTitle}</span></h3>
+        <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
+          Unit / Topic: <span contenteditable="true" class="font-bold text-slate-950">${meta.unitLabel}</span>
+        </div>
+      </div>
+
+      <!-- Student Details & Marks Summary Box -->
+      <div class="grid grid-cols-12 border border-[#1e3a8a]/40 rounded text-xs mb-3 overflow-hidden">
+        <div class="col-span-8 p-2.5 bg-indigo-50/40 border-r border-[#1e3a8a]/30 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span><b>Name of the Student:</b> ________________________________</span>
+            <span><b>Roll No:</b> _______</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span><b>Teacher:</b> <span contenteditable="true">${meta.teacher}</span></span>
+            <span><b>Date:</b> <span contenteditable="true">${meta.dateStr}</span></span>
+          </div>
+        </div>
+        <div class="col-span-4 p-2.5 bg-slate-50 flex flex-col justify-between">
+          <div class="flex justify-between font-bold text-[#1e3a8a]">
+            <span>Max. Marks:</span>
+            <span contenteditable="true">${meta.marks}</span>
+          </div>
+          <div class="flex justify-between font-semibold text-slate-700">
+            <span>Time:</span>
+            <span contenteditable="true">${meta.time} mins</span>
+          </div>
+          <div class="flex justify-between font-bold text-[#0f766e] border-t border-slate-300 pt-1 mt-1">
+            <span>Marks Obtained:</span>
+            <span>_____ / ${meta.marks}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Instructions -->
+      <div class="text-xs italic text-slate-600 mb-2">
+        <span contenteditable="true">Instructions: Answer all the questions legibly in your own words where required. Follow word and sentence limits.</span>
+      </div>
+
+      <!-- Question Sections -->
+      ${sectionsHtml}
+
+      <!-- Footer Signature Row -->
+      <div class="mt-8 pt-4 border-t border-slate-300 flex items-center justify-between text-xs font-semibold text-slate-700">
+        <div>Student's Signature: __________________</div>
+        <div>Parent's Signature: __________________</div>
+        <div>Teacher's Signature (<span contenteditable="true">${meta.teacher}</span>): __________________</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAnswerKeySheet(meta, sections) {
+  let qNo = 1;
+  let rowsHtml = "";
+
+  for (const [type, qs] of Object.entries(sections)) {
+    if (!qs || qs.length === 0) continue;
+    const perMark = MARKS_PER_TYPE[type];
+    qs.forEach((item, idx) => {
+      const mk = item.marks || perMark;
+      const bgClass = idx % 2 === 1 ? "bg-slate-50/80" : "bg-white";
+      rowsHtml += `
+        <tr class="${bgClass} border-b border-slate-300">
+          <td class="py-1.5 px-2.5 font-bold text-center border-r border-slate-300">${qNo}</td>
+          <td class="py-1.5 px-2.5 text-xs font-semibold text-[#0f766e] border-r border-slate-300">${type}</td>
+          <td contenteditable="true" class="py-1.5 px-2.5 text-sm text-slate-900 border-r border-slate-300">${item.a}</td>
+          <td class="py-1.5 px-2.5 text-xs text-center font-semibold text-[#1e3a8a] border-r border-slate-300">LO-${item.lo}</td>
+          <td class="py-1.5 px-2.5 text-xs text-center font-bold">${mk}</td>
+        </tr>
+      `;
+      qNo++;
+    });
+  }
+
+  return `
+    <section class="a4-sheet answer-key-sheet" style="border-color: #0f766e;">
+      <div class="text-center border-b-2 border-dashed border-[#0f766e] pb-2.5 mb-4">
+        <span class="inline-block bg-teal-100 text-[#0f766e] text-xs font-bold px-3 py-0.5 rounded-full mb-1">Assessment Key / ಮಾದರಿ ಉತ್ತರಗಳು</span>
+        <h2 contenteditable="true" class="text-lg font-bold text-[#0f766e]">Answer Key (ಉತ್ತರ ಕೀಲಿ) – ${meta.school}</h2>
+        <p contenteditable="true" class="text-xs font-semibold text-slate-700 mt-0.5">
+          Class 8 English SL • ${meta.unitLabel} • Total Marks: ${meta.marks} • Date: ${meta.dateStr}
+        </p>
+      </div>
+
+      <table class="w-full border-collapse border border-slate-300 text-left text-sm">
+        <thead>
+          <tr class="bg-teal-50 text-[#0f766e] border-b-2 border-[#0f766e] text-xs uppercase">
+            <th class="py-2 px-2.5 w-14 text-center border-r border-slate-300">Q.No</th>
+            <th class="py-2 px-2.5 w-20 border-r border-slate-300">Type</th>
+            <th class="py-2 px-2.5 border-r border-slate-300">Model Answer / Key Points</th>
+            <th class="py-2 px-2.5 w-16 text-center border-r border-slate-300">LO</th>
+            <th class="py-2 px-2.5 w-16 text-center">Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+    </section>
+  `;
+}
+
+function renderBlueprintSheet(meta, sections) {
+  let rowsHtml = "";
+  let totalQ = 0;
+  let totalM = 0;
+  const loSet = new Set();
+
+  ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"].forEach((type, idx) => {
+    const qs = sections[type] || [];
+    if (qs.length === 0) return;
+    const perMark = MARKS_PER_TYPE[type];
+    const secMarks = qs.reduce((acc, q) => acc + (q.marks || perMark), 0);
+    totalQ += qs.length;
+    totalM += secMarks;
+    qs.forEach(q => loSet.add(q.lo));
+
+    const bgClass = idx % 2 === 1 ? "bg-slate-50/80" : "bg-white";
+    rowsHtml += `
+      <tr class="${bgClass} border-b border-slate-300">
+        <td class="py-2 px-3 font-bold text-[#1e3a8a] border-r border-slate-300">${type}</td>
+        <td class="py-2 px-3 text-sm border-r border-slate-300">${TYPE_DESCRIPTIONS[type]}</td>
+        <td class="py-2 px-3 text-center font-semibold border-r border-slate-300">${qs.length}</td>
+        <td class="py-2 px-3 text-center border-r border-slate-300">${perMark}</td>
+        <td class="py-2 px-3 text-center font-bold text-slate-900">${secMarks}</td>
+      </tr>
+    `;
+  });
+
+  const sortedLOs = Array.from(loSet).sort((a, b) => a - b).map(l => `LO-${l}`).join(", ");
+
+  return `
+    <section class="a4-sheet blueprint-sheet" style="border-color: #1e3a8a;">
+      <div class="text-center border-b-2 border-dashed border-[#1e3a8a] pb-2.5 mb-4">
+        <span class="inline-block bg-indigo-100 text-[#1e3a8a] text-xs font-bold px-3 py-0.5 rounded-full mb-1">DSERT &amp; DIET LBA Blueprint</span>
+        <h2 contenteditable="true" class="text-lg font-bold text-[#1e3a8a]">Question Paper Blueprint (ಪ್ರಶ್ನೆಪತ್ರಿಕಾ ನೀಲನಕ್ಷೆ)</h2>
+        <p class="text-xs font-semibold text-slate-700 mt-0.5">${meta.school} • Class 8 English SL • ${meta.unitLabel}</p>
+      </div>
+
+      <table class="w-full border-collapse border border-slate-300 text-sm mb-5">
+        <thead>
+          <tr class="bg-indigo-50 text-[#1e3a8a] border-b-2 border-[#1e3a8a] text-xs uppercase">
+            <th class="py-2 px-3 text-left border-r border-slate-300">Section</th>
+            <th class="py-2 px-3 text-left border-r border-slate-300">Question Type &amp; Weightage</th>
+            <th class="py-2 px-3 text-center border-r border-slate-300">Questions</th>
+            <th class="py-2 px-3 text-center border-r border-slate-300">Marks/Each</th>
+            <th class="py-2 px-3 text-center">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          <tr class="bg-indigo-50/70 font-bold text-slate-950 border-t-2 border-[#1e3a8a]">
+            <td colspan="2" class="py-2.5 px-3 text-right border-r border-slate-300">Grand Total:</td>
+            <td class="py-2.5 px-3 text-center border-r border-slate-300">${totalQ}</td>
+            <td class="py-2.5 px-3 text-center border-r border-slate-300">—</td>
+            <td class="py-2.5 px-3 text-center text-[#1e3a8a] text-base">${totalM}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-teal-50/50 p-4 rounded-lg border border-teal-200">
+        <div>
+          <h4 class="font-bold text-[#0f766e] uppercase mb-1">🎯 Learning Outcomes Mapped:</h4>
+          <p class="text-slate-800 font-semibold leading-relaxed">${sortedLOs || "DSERT Class 8 English SL LOs"}</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[#1e3a8a] uppercase mb-1">🧠 Cognitive &amp; Skill Distribution:</h4>
+          <p class="text-slate-700 leading-relaxed">Comprehension 30% · Grammar &amp; Vocabulary 25% · Expression &amp; Application 25% · Analysis &amp; HOTS 20%</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function applyVisibilityToggles() {
+  const showAns = document.getElementById("toggleAnswerKey").checked;
+  const showBp = document.getElementById("toggleBlueprint").checked;
+
+  document.querySelectorAll(".answer-key-sheet").forEach(el => {
+    el.style.display = showAns ? "block" : "none";
+    el.classList.toggle("hide-on-print", !showAns);
+  });
+  document.querySelectorAll(".blueprint-sheet").forEach(el => {
+    el.style.display = showBp ? "block" : "none";
+    el.classList.toggle("hide-on-print", !showBp);
+  });
+}
+
+/* ============================================================
+   8. QUESTION BANK VIEWER, SEARCH, JSON EXPORT/IMPORT & ADDER
+   ============================================================ */
+function openBankModal() {
+  document.getElementById("bankModal").classList.remove("hidden");
+  renderBankList();
+}
+
+function closeBankModal() {
+  document.getElementById("bankModal").classList.add("hidden");
+}
+
+function switchBankTab(tab) {
+  const isView = (tab === "view");
+  document.getElementById("paneViewBank").classList.toggle("hidden", !isView);
+  document.getElementById("paneAddQuestion").classList.toggle("hidden", isView);
+
+  const btnView = document.getElementById("tabViewBank");
+  const btnAdd = document.getElementById("tabAddQuestion");
+
+  if (isView) {
+    btnView.className = "px-4 py-2 text-sm font-bold rounded-t-lg bg-white text-[#1e3a8a] border-t border-x border-slate-200 -mb-px";
+    btnAdd.className = "px-4 py-2 text-sm font-semibold rounded-t-lg text-slate-600 hover:text-slate-900";
+    renderBankList();
+  } else {
+    btnAdd.className = "px-4 py-2 text-sm font-bold rounded-t-lg bg-white text-[#1e3a8a] border-t border-x border-slate-200 -mb-px";
+    btnView.className = "px-4 py-2 text-sm font-semibold rounded-t-lg text-slate-600 hover:text-slate-900";
+    toggleMcqInputs();
+  }
+}
+
+function toggleMcqInputs() {
+  const type = document.getElementById("addTypeSelect").value;
+  const box = document.getElementById("mcqOptionsBox");
+  const isMcq = (type === "MCQ");
+  box.classList.toggle("hidden", !isMcq);
+  ["optA", "optB", "optC", "optD"].forEach(id => {
+    document.getElementById(id).required = isMcq;
+  });
+}
+
+function renderBankList() {
+  const unitsObj = getMergedUnits();
+  const unitKey = document.getElementById("bankUnitSelect").value;
+  const typeFilter = document.getElementById("bankTypeSelect").value;
+  const searchQuery = (document.getElementById("bankSearchInput").value || "").trim().toLowerCase();
+  const u = unitsObj[unitKey];
+  const container = document.getElementById("bankQuestionsList");
+
+  if (!u) return;
+
+  const types = typeFilter === "ALL" ? ["MCQ", "FILL", "SHORT", "SOLVE", "APPLY", "HOTS"] : [typeFilter];
+  let html = "";
+  let totalCount = 0;
+
+  types.forEach(t => {
+    const list = u[t] || [];
+    list.forEach(item => {
+      if (searchQuery) {
+        const hay = `${item.q} ${item.a} ${(item.options || []).join(" ")} LO-${item.lo}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return;
+      }
+
+      totalCount++;
+      const mk = item.marks || MARKS_PER_TYPE[t];
+      const customBadge = item.isCustom
+        ? `<span class="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full ml-1.5">Custom</span>
+           <button onclick="deleteSingleCustomQuestion('${item.customId}')" class="text-rose-600 hover:text-rose-800 text-xs font-bold ml-2 underline">Delete</button>`
+        : "";
+
+      html += `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div>
+              <span class="bg-[#1e3a8a] text-white text-[11px] font-bold px-2 py-0.5 rounded">${t} (${mk}M)</span>
+              <span class="bg-teal-100 text-[#0f766e] text-[11px] font-bold px-2 py-0.5 rounded ml-1">LO-${item.lo}</span>
+              ${customBadge}
+            </div>
+            <span class="text-xs text-slate-400 font-mono">#${totalCount}</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900 mt-1">${item.q}</p>
+          ${item.options ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-600 mt-1.5 pl-2">
+            <span>(A) ${item.options[0]}</span>
+            <span>(B) ${item.options[1]}</span>
+            <span>(C) ${item.options[2]}</span>
+            <span>(D) ${item.options[3]}</span>
+          </div>` : ""}
+          <p class="text-xs font-semibold text-[#0f766e] mt-2 bg-teal-50 inline-block px-2.5 py-1 rounded border border-teal-200">
+            Answer: ${item.a}
+          </p>
+        </div>
+      `;
+    });
+  });
+
+  document.getElementById("bankStatsPill").textContent = `Total Questions: ${totalCount}`;
+  container.innerHTML = html || `<p class="text-sm text-slate-500 text-center py-8">No matching questions found for this filter.</p>`;
+}
+
+function saveCustomQuestion(e) {
+  e.preventDefault();
+  const unitKey = document.getElementById("addUnitSelect").value;
+  const type = document.getElementById("addTypeSelect").value;
+  const lo = parseInt(document.getElementById("addLoInput").value, 10) || 3;
+  const q = document.getElementById("addQText").value.trim();
+  const a = document.getElementById("addAnsText").value.trim();
+
+  if (!q || !a) return;
+
+  const newEntry = {
+    id: "cq_eng8_" + Date.now(),
+    unitKey,
+    type,
+    lo,
+    q,
+    a
+  };
+
+  if (type === "MCQ") {
+    newEntry.options = [
+      document.getElementById("optA").value.trim(),
+      document.getElementById("optB").value.trim(),
+      document.getElementById("optC").value.trim(),
+      document.getElementById("optD").value.trim()
+    ];
+  }
+
+  const list = getCustomQuestions();
+  list.push(newEntry);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+  document.getElementById("customQuestionForm").reset();
+  toggleMcqInputs();
+  getMergedUnits();
+  generatePaper();
+  showToast("Custom question saved to Question Bank!", "✅");
+  switchBankTab("view");
+  document.getElementById("bankUnitSelect").value = unitKey;
+  renderBankList();
+}
+
+function deleteSingleCustomQuestion(id) {
+  const list = getCustomQuestions().filter(item => item.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  getMergedUnits();
+  renderBankList();
+  generatePaper();
+  showToast("Custom question deleted", "🗑️");
+}
+
+function clearAllCustomQuestions() {
+  localStorage.removeItem(STORAGE_KEY);
+  getMergedUnits();
+  renderBankList();
+  generatePaper();
+  showToast("All custom questions cleared", "🗑️");
+}
+
+function exportCustomJSON() {
+  const list = getCustomQuestions();
+  if (list.length === 0) {
+    showToast("No custom questions to export", "ℹ️");
+    return;
+  }
+  const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "8th_english_sl_custom_questions.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("JSON exported successfully!", "⬇️");
+}
+
+function importCustomJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!Array.isArray(imported)) throw new Error("Invalid format");
+      const current = getCustomQuestions();
+      const existingIds = new Set(current.map(x => x.id));
+      let added = 0;
+      imported.forEach(item => {
+        if (item.unitKey && item.type && item.q && item.a && !existingIds.has(item.id)) {
+          current.push(item);
+          added++;
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+      getMergedUnits();
+      renderBankList();
+      generatePaper();
+      showToast(`Imported ${added} custom questions!`, "⬆️");
+    } catch (err) {
+      showToast("Invalid JSON file!", "⚠️");
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   9. BOOTSTRAP ON WINDOW LOAD
+   ============================================================ */
+window.addEventListener("DOMContentLoaded", () => {
+  initUI();
+  generatePaper();
+});
+</script>
+</body>
+</html>
